@@ -29,5 +29,5 @@ address span{min-height:44px;display:flex;align-items:center}
   .marca{height:22svh;min-height:120px;gap:3px}
   .marca span{font-size:9vw}
   .colunas nav,.contato{grid-column:1/-1}
-  .colunas{gap:28px}
+  .colunas{grid-template-columns:1fr;gap:28px}
 }
