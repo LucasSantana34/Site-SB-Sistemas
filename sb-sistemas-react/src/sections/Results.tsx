@@ -12,7 +12,7 @@ export default function Results() {
           title="Sistemas com impacto direto na operação"
           lead="O que costuma mudar quando os processos passam a rodar em um sistema integrado."
         />
-        <div className="wide reveal" data-reveal="zoom">
+        <div className="wide reveal">
           {/* Papéis explícitos: no celular as linhas viram blocos e o display:block tiraria a semântica de tabela */}
           <table role="table">
             <thead role="rowgroup"><tr role="row">{COLS.map((c) => <th key={c} role="columnheader">{c}</th>)}</tr></thead>

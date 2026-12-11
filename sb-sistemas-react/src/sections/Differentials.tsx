@@ -46,7 +46,7 @@ export default function Differentials() {
   return (
     <section className="dark" id="diferenciais">
       <div className="wrap split">
-        <div className="reveal" data-reveal="left">
+        <div className="reveal">
           <p className="tag">Por que a SB Sistemas</p>
           <h2>Como apoiamos a sua operação</h2>
           <p className="lead">Escolha um tema para ver como trabalhamos.</p>
@@ -68,7 +68,7 @@ export default function Differentials() {
             ))}
           </div>
         </div>
-        <div className="panels reveal spot" data-reveal="right">
+        <div className="panels reveal spot">
           {differentials.map((d, i) => (
             <div key={d.tab} className={`panel${i === selected ? ' on' : ''}`} id={`p${i}`} role="tabpanel" aria-labelledby={`t${i}`}>
               <span className="ib lg"><Icon name={d.icon} /></span>

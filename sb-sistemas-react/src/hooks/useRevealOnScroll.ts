@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '../lib/motion';
 
 /**
  * Anima a entrada dos elementos `.reveal` quando aparecem na tela.
- * Irmãos ganham um pequeno atraso escalonado (0, 90 e 180 ms).
+ * Irmãos ganham um pequeno atraso escalonado (0, 55 e 110 ms).
  */
 export function useRevealOnScroll() {
   useEffect(() => {
@@ -26,7 +26,7 @@ export function useRevealOnScroll() {
 
     els.forEach((el) => {
       const siblings = Array.from(el.parentElement?.children ?? []).filter((x) => x.classList.contains('reveal'));
-      el.style.transitionDelay = `${(Math.max(0, siblings.indexOf(el)) % 3) * 90}ms`;
+      el.style.transitionDelay = `${(Math.max(0, siblings.indexOf(el)) % 3) * 55}ms`;
       io.observe(el);
     });
 

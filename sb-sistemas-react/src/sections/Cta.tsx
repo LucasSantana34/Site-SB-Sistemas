@@ -33,7 +33,7 @@ export default function Cta() {
   return (
     <div className="cta">
       <div className="wrap">
-        <div className="cta-box reveal" data-reveal="zoom" ref={box}>
+        <div className="cta-box reveal" ref={box}>
           <div>
             <h2>Vamos conversar sobre o seu sistema?</h2>
             <p>Conte o desafio da sua operação e vamos avaliar juntos a melhor solução.</p>
