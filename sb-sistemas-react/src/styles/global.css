@@ -125,7 +125,6 @@ main:focus{outline:none}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,107,74,.25)}
 h1{font-size:clamp(2.4rem,5.2vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:24px}
 h1 .hl{color:var(--orange)}
-h1 .hl .w{background:linear-gradient(90deg,#FF8A6B,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{color:#B9C4DB;font-size:1.15rem;max-width:50ch;margin:0 0 36px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:0;margin:40px 0 0;color:#B9C4DB;font-size:.92rem}
@@ -310,9 +309,7 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .js .intro{opacity:0;transform:translateY(16px);animation:rise .8s var(--d,0ms) cubic-bezier(.2,.8,.2,1) forwards}
 .js .intro-r{opacity:0;transform:translateX(40px);animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-h1 .w{display:inline-block;white-space:pre}
-.js h1 .w{opacity:0;transform:translateY(.5em) rotate(2deg);filter:blur(6px);animation:word .7s calc(120ms + var(--i)*60ms) cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes word{to{opacity:1;transform:none;filter:none}}
+.js h1{opacity:0;transform:translateY(8px);animation:rise 300ms var(--ease-out) forwards}
 
 /* barra de progresso de leitura */
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
@@ -491,6 +488,6 @@ summary:hover{color:var(--orange2)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .chart path[fill="none"]{stroke-dashoffset:0}
-  .js .reveal,.js .intro,.js .intro-r,.js h1 .w{opacity:1;transform:none;filter:none}
+  .js .reveal,.js .intro,.js .intro-r,.js h1{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
