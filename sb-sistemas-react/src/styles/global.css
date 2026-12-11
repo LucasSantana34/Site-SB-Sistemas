@@ -78,7 +78,7 @@ section.alt{background:var(--bg-alt)}
 .menu>li.open>button .ic,.menu>li:hover>button .ic{transform:rotate(180deg)}
 .drop{display:none;position:absolute;top:calc(100% + 10px);left:-20px;width:min(600px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-lg);grid-template-columns:1fr 1fr;gap:10px 22px}
 .drop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.menu>li.open .drop,.menu>li:hover .drop,.menu>li:focus-within .drop{display:grid;animation:pop .18s ease-out}
+.menu>li.open .drop,.menu>li:hover .drop{display:grid;animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .drop .group-title{margin:0 0 8px 10px;font:600 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .drop a{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;text-decoration:none;transition:background .15s}
