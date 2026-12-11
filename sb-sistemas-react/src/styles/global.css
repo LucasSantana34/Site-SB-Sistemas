@@ -64,6 +64,40 @@
   --bg:#08111F;--bg-alt:#0C1729;--ink:#EEF2FA;--muted:#9AA7C2;--line:#1E2C47;--card:#0F1C33;--soft:#2A1B1A;--danger:#FF8A80}}
 :root[data-theme="dark"]{--bg:#08111F;--bg-alt:#0C1729;--ink:#EEF2FA;--muted:#9AA7C2;--line:#1E2C47;--card:#0F1C33;--soft:#2A1B1A;--danger:#FF8A80}
 
+/* =========================================================
+   Direção "quadro de blocos" (Fase 4): a página é um quadro de
+   blocos preenchidos, com vãos estreitos e um único raio.
+   ========================================================= */
+:root{
+  --ground:#EEF1F6;        /* fundo da página */
+  --tile:#FFFFFF;          /* bloco um passo mais claro */
+  --tile-2:#E2E7F0;        /* bloco um passo mais escuro */
+  --text:#0B1730;          /* tinta principal (15,7:1 no fundo) */
+  --text-muted:#45526B;    /* tinta secundária (≥ 6,3:1 em todos os fundos claros) */
+  --accent:#F26B4A;        /* laranja da marca: só sobre azul-marinho ou em formas */
+  --accent-strong:#C8401A; /* fundo de ação com texto branco (5,0:1) */
+  --accent-text:#B23A16;   /* laranja como texto sobre fundo claro (5,3:1) */
+  /* rampa de azul-marinho, do escuro ao claro: os setores do quadro */
+  --n1:#0B1730;--n2:#14254A;--n3:#22396B;--n4:#3B5690;--n5:#C9D4EA;
+  --on-navy:#FFFFFF;
+  --on-navy-muted:#D5DDEC; /* ≥ 5,2:1 até no tom mais claro com texto branco (--n4) */
+  /* grade */
+  --gap:8px;
+  --edge:12px;
+  --r:4px;                 /* um único raio em blocos, botões e campos */
+  --pad:24px;              /* respiro interno dos blocos */
+  /* tipo: cinco tamanhos */
+  --t-display:clamp(4.5rem,14.4vw,13.75rem); /* o nome */
+  --t-head:clamp(2.25rem,4vw,3.75rem);       /* títulos de seção */
+  --t-statement:clamp(1.5rem,2.2vw,2rem);    /* frases e perguntas */
+  --t-body:1.0625rem;                        /* texto corrido, 17px */
+  --t-small:.875rem;                         /* notas, 14px */
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#070E1C;--tile:#0F1A31;--tile-2:#16233F;--text:#EEF2FA;--text-muted:#A9B5CC;--accent-text:#FF8A6B}}
+:root[data-theme="dark"]{--ground:#070E1C;--tile:#0F1A31;--tile-2:#16233F;--text:#EEF2FA;--text-muted:#A9B5CC;--accent-text:#FF8A6B}
+@media (max-width:37.5em){:root{--gap:6px;--edge:8px;--pad:20px}}
+
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
