@@ -507,7 +507,7 @@ summary:hover{color:var(--orange2)}
   html{scroll-behavior:auto}
   .js .reveal{transform:none;transition:opacity var(--dur-ui) ease}
   .js .intro,.js .intro-r,.js h1{opacity:1;transform:none;animation:fadein var(--dur-ui) ease}
-  .case.in-anim,.panel.on,.menu>li.open .drop,.menu>li:hover .drop,dialog[open],.ok{animation:fadein var(--dur-ui) ease}
+  .case,.case.in-anim,.panel.on,.menu>li.open .drop,.menu>li:hover .drop,dialog[open],.ok{animation:fadein var(--dur-ui) ease}
   .track,.chart path[fill="none"]{animation:none}
   .chart path[fill="none"]{stroke-dashoffset:0}
   .marquee{overflow-x:auto}
