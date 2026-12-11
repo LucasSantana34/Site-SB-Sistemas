@@ -5,7 +5,8 @@ import styles from './Faixa.module.css';
 export default function Faixa() {
   return (
     <div className={styles.faixa}>
-      <p className="sr-only">{faixa}</p>
+      {/* em tela larga a frase corre; em tela estreita ela fica parada, dentro das margens */}
+      <p className={styles.fixa}>{faixa}</p>
       <div className={styles.trilho} aria-hidden="true">
         {[0, 1].map((k) => (
           <span key={k} className={styles.texto}>{faixa} —&nbsp;</span>

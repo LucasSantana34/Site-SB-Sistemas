@@ -6,3 +6,8 @@
 .faixa:hover .trilho{animation-play-state:paused}
 @keyframes corre{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.trilho{animation:none}}
+.fixa{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media (max-width:56.25em){
+  .trilho{display:none}
+  .fixa{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding:0 20px;font-family:var(--font-h);font-size:var(--t-statement);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+}
