@@ -461,6 +461,14 @@ summary:hover{color:var(--orange2)}
   .wide td:first-child::before{display:none}
   .wide td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-top:6px}
 }
+/* alto contraste do Windows: estados que dependiam de fundo/sombra */
+@media (forced-colors:active){
+  [role=tab][aria-selected=true],.filters button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+  .menu>li>a.active{text-decoration:underline;text-underline-offset:6px}
+  .logo span,.step.on .step-n,.eyebrow .dot{forced-color-adjust:none;background:Highlight}
+  .stat{background:Canvas;border:1px solid CanvasText}
+  h1{line-height:1.15}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .chart path[fill="none"]{stroke-dashoffset:0}
