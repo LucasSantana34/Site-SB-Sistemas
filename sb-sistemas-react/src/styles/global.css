@@ -34,6 +34,7 @@
   --edge:12px;
   --r:4px;
   --pad:24px;
+  --secao:clamp(48px,7vw,112px); /* respiro entre seções, maior que qualquer vão interno */
   /* tipo: duas famílias, cinco tamanhos */
   --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-h:"Plus Jakarta Sans","Inter",system-ui,sans-serif;

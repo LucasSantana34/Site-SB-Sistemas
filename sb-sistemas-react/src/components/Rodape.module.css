@@ -1,4 +1,4 @@
-.rodape{margin:var(--gap) var(--edge) var(--edge);padding:28px 28px 24px;border-radius:var(--r);background:var(--n1);color:var(--on-navy-muted);font-size:var(--t-body)}
+.rodape{margin:var(--secao) var(--edge) var(--edge);padding:28px 28px 24px;border-radius:var(--r);background:var(--n1);color:var(--on-navy-muted);font-size:var(--t-body)}
 
 /* a marca em blocos: cada letra vazada no seu retângulo */
 .marca{display:flex;align-items:flex-end;gap:4px;height:34svh;min-height:180px}

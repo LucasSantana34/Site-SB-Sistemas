@@ -1,4 +1,4 @@
-.secao{margin-top:var(--gap);padding-inline:var(--edge)}
+.secao{margin-top:var(--secao);padding-inline:var(--edge)}
 .figura{margin:0}
 
 /* tabuleiro 6 × 4 de quadrados; cada pedaço mostra a sua parte da mesma foto */

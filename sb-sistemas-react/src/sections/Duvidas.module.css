@@ -1,4 +1,4 @@
-.secao{margin:var(--gap) var(--edge) 0;border-radius:var(--r);overflow:hidden}
+.secao{margin:var(--secao) var(--edge) 0;border-radius:var(--r);overflow:hidden}
 .cabeca{min-height:40svh;display:flex;align-items:flex-end;padding:var(--pad) 28px 28px;background:var(--n2);color:var(--on-navy)}
 .cabeca h2{margin:0;max-width:none;font-family:var(--font-h);font-size:clamp(3.5rem,7vw,6.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em}
 .lista{margin:0}

@@ -1,4 +1,4 @@
-.linha{margin-top:var(--gap);grid-template-rows:360px}
+.linha{margin-top:var(--secao);grid-template-rows:360px}
 .lado{border-radius:var(--r)}
 .esq{grid-column:1/3;margin-left:calc(-1 * var(--edge));border-top-left-radius:0;border-bottom-left-radius:0}
 .dir{grid-column:11/13;margin-right:calc(-1 * var(--edge));border-top-right-radius:0;border-bottom-right-radius:0;background:var(--n3)}

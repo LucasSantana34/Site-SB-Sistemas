@@ -1,4 +1,4 @@
-.secao{margin-top:var(--gap)}
+.secao{margin-top:var(--secao)}
 .intro{grid-column:1/7;min-height:200px;display:flex;align-items:flex-end}
 .intro h2{margin:0;max-width:none;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em}
 .apoio{grid-column:7/13;margin:0;display:flex;align-items:flex-end;font-size:var(--t-statement);font-family:var(--font-h);font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
