@@ -188,7 +188,7 @@ h1 .hl{color:var(--orange)}
 .rows span{height:10px;border-radius:5px;background:var(--on-dark-surface)}
 .rows span:nth-child(1){width:90%}.rows span:nth-child(2){width:70%}.rows span:nth-child(3){width:80%}
 .stat{position:absolute;display:flex;align-items:center;gap:12px;background:var(--on-dark);color:var(--navy);border-radius:14px;padding:12px 18px 12px 12px;box-shadow:var(--shadow-dark)}
-.stat-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--orange2)}
+.stat-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#FFF1EC;color:var(--orange2)}
 .stat b{display:block;font-family:var(--font-h);font-size:var(--step-body);font-weight:800;line-height:1.2}
 .stat span{font-size:var(--step-small);color:var(--muted-on-light)}
 .s1{left:-28px;bottom:6%}
