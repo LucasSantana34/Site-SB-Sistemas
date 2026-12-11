@@ -345,10 +345,6 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .list li b{transition:color .3s}
 .list li:hover b{color:var(--orange)}
 
-/* efeito ripple nos botões */
-.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.45);transform:scale(0);animation:ripple .6s ease-out forwards}
-.btn.o .ripple{background:rgba(242,107,74,.25)}
-@keyframes ripple{to{transform:scale(1);opacity:0}}
 
 /* abas com avanço automático */
 [role=tab]{position:relative;overflow:hidden}
