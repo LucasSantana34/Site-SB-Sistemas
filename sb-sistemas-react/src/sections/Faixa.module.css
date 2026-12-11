@@ -1,3 +1,8 @@
 .faixa{margin:var(--gap) var(--edge) 0;border-radius:var(--r);background:var(--n1);color:var(--on-navy);overflow:hidden;padding:clamp(16px,2vw,28px) 0}
 .trilho{display:flex;width:max-content}
 .texto{flex:none;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap;padding-right:.3em}
+/* a assinatura: a frase atravessa a tela devagar, em velocidade constante */
+.trilho{animation:corre 40s linear infinite}
+.faixa:hover .trilho{animation-play-state:paused}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.trilho{animation:none}}
