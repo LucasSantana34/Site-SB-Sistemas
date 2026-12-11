@@ -2,7 +2,6 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { Icon } from '../components/Icon';
 import { heroPoints } from '../data/content';
 import { useOpenContact } from '../context/ContactDialogContext';
-import { useMagnetic } from '../hooks/useMagnetic';
 import { pointerEffectsEnabled } from '../lib/motion';
 
 const TITLE = 'Integre seus sistemas';
@@ -12,7 +11,6 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Hero() {
   const openContact = useOpenContact();
-  const cta = useMagnetic<HTMLButtonElement>();
   const hero = useRef<HTMLDivElement>(null);
   const mock = useRef<HTMLDivElement>(null);
   const s1 = useRef<HTMLDivElement>(null);
@@ -65,7 +63,7 @@ export default function Hero() {
             Criamos e conectamos softwares para que estoque, produção, vendas e financeiro usem a mesma informação, em tempo real e sem retrabalho.
           </p>
           <div className="btns intro" style={delay(650)}>
-            <button ref={cta} className="btn p lg" onClick={openContact}>Fale com um especialista <Icon name="arrow" /></button>
+            <button className="btn p lg" onClick={openContact}>Fale com um especialista <Icon name="arrow" /></button>
             <a className="btn g lg" href="#cases">Veja nossos cases</a>
           </div>
           <ul className="hero-points intro" style={delay(800)}>

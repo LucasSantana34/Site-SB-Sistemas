@@ -1,12 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Icon } from '../components/Icon';
 import { useOpenContact } from '../context/ContactDialogContext';
-import { useMagnetic } from '../hooks/useMagnetic';
 import { pointerEffectsEnabled } from '../lib/motion';
 
 export default function Cta() {
   const openContact = useOpenContact();
-  const btn = useMagnetic<HTMLButtonElement>();
   const box = useRef<HTMLDivElement>(null);
 
   // Brilho acompanha o mouse
@@ -38,7 +36,7 @@ export default function Cta() {
             <h2>Vamos conversar sobre o seu sistema?</h2>
             <p>Conte o desafio da sua operação e vamos avaliar juntos a melhor solução.</p>
           </div>
-          <button ref={btn} className="btn p lg" onClick={openContact}>Fale com um especialista <Icon name="arrow" /></button>
+          <button className="btn p lg" onClick={openContact}>Fale com um especialista <Icon name="arrow" /></button>
         </div>
       </div>
     </div>

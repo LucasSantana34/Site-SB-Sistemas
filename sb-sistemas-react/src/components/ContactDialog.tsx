@@ -1,6 +1,5 @@
 import { useImperativeHandle, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react';
 import { Icon } from './Icon';
-import { useMagnetic } from '../hooks/useMagnetic';
 import { prefersReducedMotion } from '../lib/motion';
 
 export type ContactDialogHandle = { open: () => void };
@@ -63,7 +62,6 @@ function Field({ id, name, label, required, error, onEdit, children }: FieldProp
 
 export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const send = useMagnetic<HTMLButtonElement>();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -125,7 +123,7 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
         <Field id="m" name="message" label="O que você quer resolver?" required error={errors.message} onEdit={clearError}>
           {(p) => <textarea {...p} placeholder="Descreva brevemente o seu desafio" />}
         </Field>
-        <button ref={send} className={`btn p lg${sending ? ' loading' : ''}`} type="submit" id="send">
+        <button className={`btn p lg${sending ? ' loading' : ''}`} type="submit" id="send">
           <span className="lbl">{sending ? 'Enviando…' : 'Enviar mensagem'}</span>
           <span className="spin" aria-hidden="true" />
         </button>
