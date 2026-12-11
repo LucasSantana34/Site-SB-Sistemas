@@ -453,7 +453,8 @@ summary:hover{color:var(--orange2)}
   .visual{padding:0}
   .panels{padding:28px}
   footer .cols{grid-template-columns:1fr}
-  .btns .btn{flex:1 1 auto;white-space:normal;text-align:center}
+  .btns .btn{flex:1 1 auto}
+  .btn{white-space:normal;text-align:center}
   dialog{padding:28px 22px}
   /* tabela de resultados: cada linha vira um bloco empilhado */
   .wide{overflow:visible}
