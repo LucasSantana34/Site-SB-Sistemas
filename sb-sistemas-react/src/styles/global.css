@@ -462,6 +462,12 @@ summary:hover{color:var(--orange2)}
   .wide td:first-child::before{display:none}
   .wide td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-top:6px}
 }
+/* celular na horizontal: cabeçalho rola junto e ocupa menos altura */
+@media (orientation:landscape) and (max-height:31.25em){
+  .top{position:relative}
+  .bar{min-height:56px}
+  .hero{padding:40px 0 56px}
+}
 /* alto contraste do Windows: estados que dependiam de fundo/sombra */
 @media (forced-colors:active){
   [role=tab][aria-selected=true],.filters button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
