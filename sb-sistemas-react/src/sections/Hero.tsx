@@ -96,7 +96,7 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div className="rows"><span /><span /><span /></div>
-                <div className="sync" aria-hidden="true"><i /><span>Sincronizando setores…</span></div>
+                <div className="sync" aria-hidden="true"><i /><span>Setores sincronizados</span></div>
               </div>
             </div>
           </div>

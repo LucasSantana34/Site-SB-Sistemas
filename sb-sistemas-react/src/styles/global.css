@@ -156,13 +156,12 @@ h1 .hl{color:var(--orange)}
 .rows{display:grid;gap:8px}
 .rows span{height:10px;border-radius:5px;background:rgba(255,255,255,.07)}
 .rows span:nth-child(1){width:90%}.rows span:nth-child(2){width:70%}.rows span:nth-child(3){width:80%}
-.stat{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:14px;padding:12px 18px 12px 12px;box-shadow:0 20px 40px -12px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
+.stat{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--navy);border-radius:14px;padding:12px 18px 12px 12px;box-shadow:0 20px 40px -12px rgba(0,0,0,.45)}
 .stat-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#FFF1EC;color:var(--orange2)}
 .stat b{display:block;font-family:var(--font-h);font-size:1rem;font-weight:800;line-height:1.2}
 .stat span{font-size:.78rem;color:#5B6782}
 .s1{left:-28px;bottom:6%}
-.s2{right:-18px;top:4%;animation-delay:-3s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.s2{right:-18px;top:4%}
 
 /* ---------- faixa ---------- */
 .strip{padding:44px 0;border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg)}
@@ -324,14 +323,9 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .stat{translate:var(--px,0) var(--py,0);transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 
 /* detalhes vivos do painel */
-.live{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:#5BD6A0;vertical-align:middle;box-shadow:0 0 0 0 rgba(91,214,160,.6);animation:live 2s infinite}
-@keyframes live{70%{box-shadow:0 0 0 7px rgba(91,214,160,0)}100%{box-shadow:0 0 0 0 rgba(91,214,160,0)}}
-.rows span{position:relative;overflow:hidden}
-.rows span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-100%);animation:shimmer 2.6s infinite}
-.rows span:nth-child(2)::after{animation-delay:.3s}.rows span:nth-child(3)::after{animation-delay:.6s}
-@keyframes shimmer{to{transform:translateX(100%)}}
+.live{display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:#5BD6A0;vertical-align:middle;box-shadow:0 0 0 3px rgba(91,214,160,.25)}
 .sync{display:flex;align-items:center;gap:8px;font-size:.72rem;color:#8191B3}
-.sync i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:var(--orange);animation:spin 1s linear infinite}
+.sync i{width:8px;height:8px;border-radius:50%;background:#5BD6A0}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* faixa: pausa ao passar o mouse */
