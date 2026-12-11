@@ -126,6 +126,9 @@ main>section,main>.cta,footer{content-visibility:auto;contain-intrinsic-size:aut
 section.tight{padding-top:0}
 section.alt{background:var(--bg-alt)}
 
+.pagina{background:var(--ground);color:var(--text);min-height:100vh}
+.pagina main>section{padding:0;content-visibility:visible}
+
 /* ---------- botões ---------- */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:10px;font:600 var(--step-body) var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s;white-space:nowrap}
 .btn:active{transform:scale(.97);transition:transform var(--dur-press) var(--ease-out)}
