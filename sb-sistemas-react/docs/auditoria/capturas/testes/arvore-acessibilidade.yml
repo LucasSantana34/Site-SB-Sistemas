@@ -1,0 +1,227 @@
+- banner:
+  - link "SB Sistemas — início":
+    - /url: "#inicio"
+    - strong: SB
+    - text: Sistemas
+  - list:
+    - listitem:
+      - button "Soluções"
+    - listitem:
+      - link "Processo":
+        - /url: "#processo"
+    - listitem:
+      - link "Cases":
+        - /url: "#cases"
+    - listitem:
+      - link "Tecnologias":
+        - /url: "#tecnologias"
+    - listitem:
+      - link "Dúvidas":
+        - /url: "#faq"
+  - button "Entre em contato"
+- main:
+  - paragraph: Sistemas e softwares integrados
+  - heading "Integre seus sistemas sem parar a operação" [level=1]
+  - paragraph: Criamos e conectamos softwares para que estoque, produção, vendas e financeiro usem a mesma informação, em tempo real e sem retrabalho.
+  - button "Fale com um especialista"
+  - link "Veja nossos cases":
+    - /url: "#cases"
+  - list:
+    - listitem: Projetos sob medida
+    - listitem: Entregas em etapas
+    - listitem: Suporte contínuo
+  - img "Ilustração de um painel de gestão integrado":
+    - text: painel.sbsistemas
+    - complementary
+    - text: Estoque
+    - strong: Sincronizado
+    - emphasis: tempo real
+    - text: Pedidos
+    - strong: Integrados
+    - emphasis: sem redigitação
+    - img
+    - text: Sob medida para o seu processo Integrado um dado, vários setores
+  - paragraph: Atendemos empresas de diferentes setores
+  - paragraph: O desafio
+  - heading "Informação espalhada custa tempo e dinheiro" [level=2]
+  - paragraph: Planilhas soltas, sistemas que não se falam e processos manuais travam o crescimento. Resolvemos isso na origem.
+  - heading "Digitação repetida" [level=3]
+  - paragraph: A mesma informação é lançada em mais de um lugar, com risco de erro.
+  - heading "Setores desconectados" [level=3]
+  - paragraph: Estoque, vendas e produção usam números diferentes.
+  - heading "Relatórios demorados" [level=3]
+  - paragraph: Para saber como está a operação, alguém precisa montar tudo à mão.
+  - heading "Pouca rastreabilidade" [level=3]
+  - paragraph: Fica difícil saber quem mexeu em quê e quando.
+  - heading "Dependência de pessoas" [level=3]
+  - paragraph: O processo vive na cabeça de quem faz, e não no sistema.
+  - heading "Crescer fica caro" [level=3]
+  - paragraph: Cada novo cliente ou produto exige mais trabalho manual.
+  - paragraph: Como trabalhamos
+  - heading "Do diagnóstico ao suporte, em etapas claras" [level=2]
+  - paragraph: Um processo transparente para você acompanhar cada fase do projeto e testar antes de seguir.
+  - list:
+    - listitem:
+      - text: "1"
+      - heading "Diagnóstico" [level=3]
+      - paragraph: Entendemos como sua operação funciona hoje e onde estão os gargalos.
+    - listitem:
+      - text: "2"
+      - heading "Planejamento" [level=3]
+      - paragraph: Definimos escopo, integrações necessárias e prazo na proposta.
+    - listitem:
+      - text: "3"
+      - heading "Desenvolvimento em etapas" [level=3]
+      - paragraph: Entregamos por partes para sua equipe testar e validar.
+    - listitem:
+      - text: "4"
+      - heading "Treinamento e suporte" [level=3]
+      - paragraph: Capacitamos os usuários e seguimos por perto após a entrega.
+  - paragraph: Por que a SB Sistemas
+  - heading "Como apoiamos a sua operação" [level=2]
+  - paragraph: Escolha um tema para ver como trabalhamos.
+  - tablist "Diferenciais":
+    - tab "01 Sob medida" [selected]
+    - tab "02 Integração"
+    - tab "03 Rastreabilidade"
+    - tab "04 Suporte"
+  - tabpanel "01 Sob medida":
+    - heading "Feito para o seu processo" [level=3]
+    - paragraph: Em vez de adaptar a empresa a um sistema pronto, construímos o sistema a partir da forma como sua equipe trabalha.
+  - paragraph: Resultados
+  - heading "Sistemas com impacto direto na operação" [level=2]
+  - paragraph: O que costuma mudar quando os processos passam a rodar em um sistema integrado.
+  - table:
+    - rowgroup:
+      - row "Resultado Como chegamos lá O que você percebe":
+        - columnheader "Resultado"
+        - columnheader "Como chegamos lá"
+        - columnheader "O que você percebe"
+    - rowgroup:
+      - row "Menos retrabalho Dados lançados uma vez e usados por todos os setores. Equipe livre para tarefas que importam.":
+        - cell "Menos retrabalho"
+        - cell "Dados lançados uma vez e usados por todos os setores."
+        - cell "Equipe livre para tarefas que importam."
+      - row "Decisão mais rápida Painéis e relatórios atualizados em tempo real. Informação certa na hora da decisão.":
+        - cell "Decisão mais rápida"
+        - cell "Painéis e relatórios atualizados em tempo real."
+        - cell "Informação certa na hora da decisão."
+      - row "Mais controle Permissões, histórico e rastreio de cada movimentação. Menos perdas e mais segurança.":
+        - cell "Mais controle"
+        - cell "Permissões, histórico e rastreio de cada movimentação."
+        - cell "Menos perdas e mais segurança."
+  - paragraph: Quando faz sentido
+  - heading "Sinais de que é hora de integrar" [level=2]
+  - paragraph: Se você se reconhece em algum destes pontos, vale uma conversa.
+  - list:
+    - listitem:
+      - text: "01"
+      - heading "Planilhas demais" [level=3]
+      - paragraph: Controles paralelos que ninguém consegue manter atualizados.
+    - listitem:
+      - text: "02"
+      - heading "Erros de estoque" [level=3]
+      - paragraph: O sistema diz uma coisa e a prateleira mostra outra.
+    - listitem:
+      - text: "03"
+      - heading "Relatório manual" [level=3]
+      - paragraph: Todo fim de mês alguém passa dias consolidando números.
+    - listitem:
+      - text: "04"
+      - heading "Crescimento travado" [level=3]
+      - paragraph: Mais pedidos significam mais gente fazendo trabalho repetitivo.
+  - paragraph: Casos de impacto
+  - heading "Exemplos de projetos" [level=2]
+  - paragraph: Soluções que desenvolvemos para diferentes segmentos.
+  - group "Filtrar por segmento":
+    - button "Todos" [pressed]
+    - button "Indústria"
+    - button "Comércio"
+    - button "Logística"
+  - article:
+    - text: Indústria
+    - heading "Controle de almoxarifado em tempo real" [level=3]
+    - paragraph: Monitoração de entradas e saídas com alertas de estoque mínimo.
+  - article:
+    - text: Comércio
+    - heading "Vendas e estoque integrados" [level=3]
+    - paragraph: Pedido feito, estoque atualizado, sem digitar duas vezes.
+  - article:
+    - text: Indústria
+    - heading "Relatórios de produção automáticos" [level=3]
+    - paragraph: Dados das máquinas viram painéis prontos todo dia.
+  - article:
+    - text: Logística
+    - heading "Rastreio de entregas" [level=3]
+    - paragraph: Status de cada pedido visível para equipe e cliente.
+  - article:
+    - text: Comércio
+    - heading "Catálogo e inventário de peças" [level=3]
+    - paragraph: Cadastro digital com busca rápida por código ou nome.
+  - article:
+    - text: Logística
+    - heading "Painel de indicadores" [level=3]
+    - paragraph: Prazos, volumes e atrasos reunidos em uma única tela.
+  - paragraph: Tecnologias
+  - heading "Ferramentas que usamos" [level=2]
+  - paragraph: Tecnologias atuais e consolidadas, escolhidas conforme a necessidade de cada projeto.
+  - heading "Web" [level=3]
+  - paragraph: HTML, CSS, JavaScript, React
+  - heading "Back end" [level=3]
+  - paragraph: Python, Node.js, APIs REST
+  - heading "Bancos de dados" [level=3]
+  - paragraph: SQL Server, PostgreSQL, MySQL
+  - heading "Automação" [level=3]
+  - paragraph: Python, Arduino, sensores e CLPs
+  - heading "Integrações" [level=3]
+  - paragraph: APIs, planilhas, ERPs, arquivos
+  - heading "Versionamento" [level=3]
+  - paragraph: Git e GitHub
+  - paragraph: Dúvidas frequentes
+  - heading "O que costumam nos perguntar" [level=2]
+  - paragraph: Não achou sua pergunta? Fale com a gente.
+  - button "Enviar uma pergunta"
+  - group:
+    - text: O que são sistemas integrados? +
+    - paragraph: São sistemas que trocam informação entre si automaticamente, para que um dado registrado em um setor apareça em todos os outros que precisam dele.
+  - group: Preciso trocar todos os meus sistemas? +
+  - group: Quanto tempo leva um projeto? +
+  - group: Vocês dão suporte depois da entrega? +
+- heading "Vamos conversar sobre o seu sistema?" [level=2]
+- paragraph: Conte o desafio da sua operação e vamos avaliar juntos a melhor solução.
+- button "Fale com um especialista"
+- contentinfo:
+  - link "SB Sistemas":
+    - /url: "#inicio"
+    - strong: SB
+    - text: Sistemas
+  - paragraph: Sistemas e softwares integrados para a sua operação.
+  - heading "Empresa" [level=4]
+  - link "Início":
+    - /url: "#inicio"
+  - link "Processo":
+    - /url: "#processo"
+  - link "Cases":
+    - /url: "#cases"
+  - link "Tecnologias":
+    - /url: "#tecnologias"
+  - link "Dúvidas":
+    - /url: "#faq"
+  - heading "Soluções" [level=4]
+  - link "Sistemas sob medida":
+    - /url: "#desafios"
+  - link "Integração":
+    - /url: "#desafios"
+  - link "Automação":
+    - /url: "#desafios"
+  - heading "Contato" [level=4]
+  - paragraph: Seu endereço, cidade e CEP
+  - paragraph:
+    - link "(11) 00000-0000":
+      - /url: tel:+5511000000000
+  - paragraph:
+    - link "contato@sbsistemas.com.br":
+      - /url: mailto:contato@sbsistemas.com.br
+  - text: © 2026 SB Sistemas. Todos os direitos reservados.
+  - link "Voltar ao topo ↑":
+    - /url: "#inicio"
