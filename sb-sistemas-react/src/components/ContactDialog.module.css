@@ -1,0 +1,39 @@
+/* janela de contato: o único elemento que flutua, por isso o único com sombra */
+.dialogo{width:min(560px,94vw);max-height:92svh;padding:36px;border:0;border-radius:var(--r);background:var(--tile);color:var(--text);box-shadow:0 30px 60px -20px rgba(11,23,48,.45)}
+.dialogo[open]{animation:abre var(--dur-ui) var(--ease-out)}
+.dialogo::backdrop{background:var(--scrim)}
+@keyframes abre{from{opacity:0;transform:translateY(8px)}}
+
+.fechar{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tile-2);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer}
+.fechar:hover{background:var(--n5);color:var(--n1)}
+
+.form{display:grid;gap:16px}
+.cabeca h2{margin:0 0 6px;max-width:none;padding-right:48px;font-family:var(--font-h);font-size:var(--t-statement);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.cabeca p{margin:0;color:var(--text-muted)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{font-weight:600;font-size:var(--t-small)}
+.req{font-weight:500;color:var(--text-muted)}
+.field input,.field textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--text-muted);border-radius:var(--r);background:var(--ground);color:var(--text);font:inherit;font-size:1rem}
+.field textarea{min-height:120px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-muted)}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent-strong);outline-offset:1px}
+.field [aria-invalid]{border-color:var(--danger)}
+.erro{margin:6px 0 0;font-size:var(--t-small);font-weight:500;color:var(--danger)}
+
+.enviar{width:100%}
+.enviar:disabled{cursor:progress;opacity:.9}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+.ok{display:none;align-items:center;gap:8px;margin:0;padding:12px 14px;border-radius:var(--r);background:var(--success-soft);color:var(--success-ink);font-weight:600}
+.ok[data-visivel]{display:flex}
+.ok svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:37.5em){
+  .dialogo{padding:28px 20px}
+  .dois{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .dialogo[open]{animation:fade-only var(--dur-ui) ease}
+  @keyframes fade-only{from{opacity:0}}
+}

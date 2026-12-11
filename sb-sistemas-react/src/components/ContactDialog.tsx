@@ -1,5 +1,6 @@
 import { useImperativeHandle, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react';
 import { Icon } from './Icon';
+import styles from './ContactDialog.module.css';
 import { prefersReducedMotion } from '../lib/motion';
 
 export type ContactDialogHandle = { open: () => void };
@@ -42,10 +43,10 @@ type FieldProps = {
 /** Rótulo + campo + mensagem de erro ligada por aria-describedby. */
 function Field({ id, name, label, required, error, onEdit, children }: FieldProps) {
   return (
-    <div className="field">
+    <div className={styles.field}>
       <label htmlFor={id}>
         {label}
-        {required && <span className="req"> (obrigatório)</span>}
+        {required && <span className={styles.req}> (obrigatório)</span>}
       </label>
       {children({
         id,
@@ -55,7 +56,7 @@ function Field({ id, name, label, required, error, onEdit, children }: FieldProp
         'aria-describedby': error ? `${id}-erro` : undefined,
         onInput: () => onEdit(name),
       })}
-      {error && <p className="field-error" id={`${id}-erro`}>{error}</p>}
+      {error && <p className={styles.erro} id={`${id}-erro`}>{error}</p>}
     </div>
   );
 }
@@ -99,17 +100,17 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
     <dialog
       ref={dialog}
       id="dlg"
+      className={styles.dialogo}
       aria-labelledby="dt"
       onClick={(e) => e.target === e.currentTarget && close()}
     >
-      <button className="close" aria-label="Fechar" onClick={close}>×</button>
-      <form onSubmit={onSubmit} noValidate>
-        <div className="dlg-head">
-          <p className="tag">Contato</p>
+      <button className={styles.fechar} aria-label="Fechar" onClick={close}><span aria-hidden="true">×</span></button>
+      <form className={styles.form} onSubmit={onSubmit} noValidate>
+        <div className={styles.cabeca}>
           <h2 id="dt">Como podemos ajudar você?</h2>
           <p>Preencha os campos e retornaremos o contato.</p>
         </div>
-        <div className="two">
+        <div className={styles.dois}>
           <Field id="n" name="name" label="Nome" required error={errors.name} onEdit={clearError}>
             {(p) => <input {...p} autoComplete="name" placeholder="Seu nome" />}
           </Field>
@@ -123,11 +124,11 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
         <Field id="m" name="message" label="O que você quer resolver?" required error={errors.message} onEdit={clearError}>
           {(p) => <textarea {...p} placeholder="Descreva brevemente o seu desafio" />}
         </Field>
-        <button className={`btn p lg${sending ? ' loading' : ''}`} type="submit" id="send">
-          <span className="lbl">{sending ? 'Enviando…' : 'Enviar mensagem'}</span>
-          <span className="spin" aria-hidden="true" />
+        <button className={`button ${styles.enviar}`} type="submit" id="send" aria-busy={sending || undefined} disabled={sending}>
+          <span>{sending ? 'Enviando…' : 'Enviar mensagem'}</span>
+          {sending && <span className={styles.spin} aria-hidden="true" />}
         </button>
-        <p className="ok" role="status" style={sent ? { display: 'flex' } : undefined}>
+        <p className={styles.ok} role="status" data-visivel={sent || undefined}>
           {sent && <><Icon name="check" />Mensagem recebida. Entraremos em contato em breve.</>}
         </p>
       </form>
