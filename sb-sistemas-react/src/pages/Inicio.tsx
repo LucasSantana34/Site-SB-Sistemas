@@ -12,7 +12,7 @@ import Chamada from '../sections/Chamada';
 /** Página inicial redesenhada (direção "quadro de blocos"). */
 export default function Inicio() {
   return (
-    <div className="pagina">
+    <>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Cabecalho />
       <main id="conteudo" tabIndex={-1}>
@@ -26,6 +26,6 @@ export default function Inicio() {
         <Chamada />
       </main>
       <Rodape />
-    </div>
+    </>
   );
 }
