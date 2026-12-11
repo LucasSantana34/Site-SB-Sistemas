@@ -60,7 +60,7 @@ Regra dos títulos: no máximo ~32 caracteres (duas linhas em qualquer largura).
 ## 4. Um dado, todos os setores (imagem em blocos)
 
 - Título: **Um dado, todos os setores** (25)
-- Fatos: *Lançado uma vez, onde nasce.* · *Visto por todos na hora.* · *Com registro de quem mexeu.*
+- Fatos: *Lançado uma vez, onde nasce.* · *Visto por todos na hora.* · *Registra quem mexeu.*
 - Ação: **Ver projetos**
 - Legenda: *Na foto, um classificador de cartões perfurados dos anos 1920: a integração antes do software.*
 

@@ -75,7 +75,7 @@ export const processo = {
 
 export const umDado = {
   titulo: 'Um dado, todos os setores',
-  fatos: ['Lançado uma vez, onde nasce.', 'Visto por todos na hora.', 'Com registro de quem mexeu.'],
+  fatos: ['Lançado uma vez, onde nasce.', 'Visto por todos na hora.', 'Registra quem mexeu.'],
   acao: 'Ver projetos',
   legenda: 'Na foto, um classificador de cartões perfurados dos anos 1920: a integração antes do software.',
 };
