@@ -63,7 +63,7 @@ export default function Differentials() {
                 onClick={() => choose(i)}
                 onKeyDown={(e) => onKeyDown(e, i)}
               >
-                <span>{String(i + 1).padStart(2, '0')}</span>{d.tab}
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{d.tab}
               </button>
             ))}
           </div>
