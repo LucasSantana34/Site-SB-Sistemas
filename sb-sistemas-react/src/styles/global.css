@@ -8,6 +8,8 @@
   --navy3:#1B2E5A;
   --orange:#F26B4A;    /* cor de destaque */
   --orange2:#E0532F;
+  --accent-fill:#C8401A;        /* fundo dos botões de ação: 5,0:1 com texto branco */
+  --accent-fill-hover:#B93A15;
   --bg:#FFFFFF;
   --bg-alt:#F5F7FB;
   --ink:#0B1730;
@@ -52,8 +54,8 @@ section.alt{background:var(--bg-alt)}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:10px;font:600 .95rem var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s,translate .25s cubic-bezier(.2,.8,.2,1);translate:var(--tx,0) var(--ty,0);white-space:nowrap}
 .btn.sm{padding:10px 18px;font-size:.9rem}
 .btn.lg{padding:15px 26px;font-size:1rem}
-.btn.p{background:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(242,107,74,.7)}
-.btn.p:hover{background:var(--orange2);transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(242,107,74,.8)}
+.btn.p{background:var(--accent-fill);color:#fff;box-shadow:0 8px 20px -8px rgba(242,107,74,.7)}
+.btn.p:hover{background:var(--accent-fill-hover);transform:translateY(-1px);box-shadow:0 12px 24px -8px rgba(242,107,74,.8)}
 .btn.p .ic{transition:transform .2s}.btn.p:hover .ic{transform:translateX(3px)}
 .btn.g{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
 .btn.g:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
