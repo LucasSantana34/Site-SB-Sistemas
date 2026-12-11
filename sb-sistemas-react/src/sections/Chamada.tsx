@@ -1,0 +1,23 @@
+import { chamada } from '../data/pagina';
+import { fotos } from '../data/fotos';
+import { useOpenContact } from '../context/ContactDialogContext';
+import styles from './Chamada.module.css';
+
+/** Fechamento: o bloco de ação ao centro, entre uma foto e um campo de cor que saem pelas bordas. */
+export default function Chamada() {
+  const openContact = useOpenContact();
+  const f = fotos.embalagem;
+  return (
+    <section className={`board ${styles.linha}`} aria-labelledby="titulo-chamada">
+      <div className={`tile tile-media ${styles.lado} ${styles.esq}`}>
+        <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
+      </div>
+      <div className={`tile tile-accent ${styles.centro}`}>
+        <h2 id="titulo-chamada">{chamada.titulo}</h2>
+        <p>{chamada.apoio}</p>
+        <button className="button button-light" onClick={openContact}>{chamada.acao}</button>
+      </div>
+      <div className={`tile tile-navy ${styles.lado} ${styles.dir}`} aria-hidden="true" />
+    </section>
+  );
+}
