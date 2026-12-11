@@ -6,6 +6,10 @@ export default function SegmentsStrip() {
   return (
     <div className="strip">
       <p>Atendemos empresas de diferentes setores</p>
+      {/* o letreiro é decorativo e duplicado; o leitor de tela recebe a lista uma vez só */}
+      <ul className="sr-only">
+        {segments.map((s) => <li key={s}>{s}</li>)}
+      </ul>
       <div className="marquee">
         <div className="track" aria-hidden="true">
           {items.map((s, i) => <span key={i}>{s}</span>)}
