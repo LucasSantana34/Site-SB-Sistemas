@@ -1,0 +1,38 @@
+/* Painéis de um sistema de exemplo: aqui bordas e linhas são do próprio produto (data-ui). */
+.frag{
+  --ui-bg:#FFFFFF;--ui-ink:#0B1730;--ui-muted:#4A5873;--ui-line:#DCE2EC;--ui-soft:#F3F5F9;
+  flex:none;height:var(--altura,190px);display:flex;flex-direction:column;gap:8px;
+  padding:14px 16px;border:1px solid var(--ui-line);border-radius:var(--r);
+  background:var(--ui-bg);color:var(--ui-ink);font-size:13px;line-height:1.35;overflow:hidden;
+}
+.titulo{margin:0;font-weight:700;font-size:13px;color:var(--ui-ink)}
+
+.tabela{border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabela th{text-align:left;font-weight:600;color:var(--ui-muted);padding:4px 14px 4px 0;border-bottom:1px solid var(--ui-line)}
+.tabela td{padding:5px 14px 5px 0;border-bottom:1px solid var(--ui-soft)}
+.tabela tr[data-destaque] td{color:#A3330F;font-weight:600}
+
+.alerta{display:flex;flex-direction:column;gap:6px;max-width:260px;height:100%;padding:12px;margin:-2px;border-radius:var(--r);background:#FFF1EC;color:#5C1E0B}
+.alerta p{margin:0}
+.alerta .titulo{color:#8A2A0C}
+
+.grafico{display:block;overflow:visible}
+.barra{fill:#22396B}
+.valor{font-size:12px;font-weight:600;fill:var(--ui-ink);font-variant-numeric:tabular-nums}
+.eixo{font-size:12px;fill:var(--ui-muted)}
+
+.status{margin:0;padding:0;list-style:none;display:grid;gap:7px;min-width:220px}
+.status li{display:flex;justify-content:space-between;gap:20px;padding-left:16px;position:relative;color:var(--ui-muted);font-variant-numeric:tabular-nums}
+.status li::before{content:"";position:absolute;left:0;top:5px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ui-muted)}
+.status li[data-feito]{color:var(--ui-ink)}
+.status li[data-feito]::before{background:#1F7A4D;border-color:#1F7A4D}
+
+.campo{margin:0;padding:7px 10px;border:1px solid var(--ui-line);border-radius:var(--r);background:var(--ui-soft);min-width:240px}
+.resultados{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.resultados li{display:grid;gap:1px}
+.resultados span{color:var(--ui-muted)}
+
+.indicador{display:flex;flex-direction:column;justify-content:space-between;height:100%;min-width:180px}
+.indicador p{margin:0;color:var(--ui-muted)}
+.indicador .titulo{color:var(--ui-ink)}
+.indicador .grande{font-family:var(--font-h);font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--ui-ink);font-variant-numeric:tabular-nums}
