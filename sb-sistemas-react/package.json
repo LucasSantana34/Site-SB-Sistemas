@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "test:lighthouse": "npm run build && node scripts/lighthouse.mjs"
+    "test:lighthouse": "npm run build && node scripts/lighthouse.mjs",
+    "check:design": "node scripts/check-design.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
