@@ -24,6 +24,23 @@
   --shadow-lg:0 30px 60px -20px rgba(11,23,48,.35);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-h:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  /* superfícies escuras (hero, seções .dark, rodapé) */
+  --on-dark:#FFFFFF;
+  --on-dark-muted:#B9C4DB;
+  --on-dark-subtle:#8191B3;
+  --on-dark-surface:rgba(255,255,255,.05);
+  --on-dark-line:rgba(255,255,255,.1);
+  --on-dark-line-strong:rgba(255,255,255,.22);
+  --on-dark-line-hover:rgba(255,255,255,.42);
+  --surface-raised:#14254A;
+  /* acento e estados */
+  --accent-soft:rgba(242,107,74,.15);
+  --accent-glow:rgba(242,107,74,.7);
+  --success:#5BD6A0;
+  --success-ink:#137A4B;
+  --success-soft:#E8F8F0;
+  --scrim:rgba(8,15,30,.6);
+  --shadow-dark:0 20px 40px -12px rgba(0,0,0,.45);
   /* movimento */
   --ease-out:cubic-bezier(.23,1,.32,1);     /* entradas e respostas */
   --ease-in-out:cubic-bezier(.77,0,.175,1); /* movimento na tela */
