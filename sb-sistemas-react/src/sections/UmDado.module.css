@@ -30,12 +30,13 @@
 .legenda{margin:var(--gap) 0 0;padding:14px 4px 0;font-size:var(--t-small);color:var(--text-muted)}
 
 .celular{display:none}
-@media (max-width:37.5em){
+/* abaixo de 64em os quadrados ficam pequenos demais para o texto: foto inteira e blocos abaixo */
+@media (max-width:64em){
   .tabuleiro{display:none}
   .celular{display:grid;gap:var(--gap)}
   .celular img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);filter:grayscale(1)}
   .blocos{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-  .blocos .titulo{grid-column:1/-1;font-size:var(--t-statement)}
+  .blocos .titulo{grid-column:1/-1}
   .blocos .cor{aspect-ratio:auto;min-height:140px}
   .blocos .fato[data-tom="2"],.blocos .acao{grid-column:span 1}
   .blocos .acao{grid-column:1/-1;min-height:0}
