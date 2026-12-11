@@ -1,4 +1,4 @@
-import { useImperativeHandle, useRef, useState, type FormEvent, type Ref } from 'react';
+import { useImperativeHandle, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react';
 import { Icon } from './Icon';
 import { useMagnetic } from '../hooks/useMagnetic';
 import { prefersReducedMotion } from '../lib/motion';
@@ -8,15 +8,71 @@ export type ContactDialogHandle = { open: () => void };
 /** Simula o envio; troque pela chamada real à sua API. */
 const SEND_DELAY = prefersReducedMotion ? 0 : 1100;
 
+type FieldName = 'name' | 'company' | 'email' | 'message';
+type Errors = Partial<Record<FieldName, string>>;
+
+/** Mensagens que dizem o problema e como resolver. */
+function validate(form: HTMLFormElement): Errors {
+  const errors: Errors = {};
+  const get = (n: FieldName) => form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement;
+  if (!get('name').value.trim()) errors.name = 'Informe seu nome.';
+  const email = get('email') as HTMLInputElement;
+  if (!email.value.trim()) errors.email = 'Informe seu e-mail para podermos responder.';
+  else if (email.validity.typeMismatch) errors.email = 'Confira o e-mail: ele precisa ter o formato nome@empresa.com.br.';
+  if (!get('message').value.trim()) errors.message = 'Conte em poucas palavras o que você quer resolver.';
+  return errors;
+}
+
+type FieldProps = {
+  id: string;
+  name: FieldName;
+  label: string;
+  required?: boolean;
+  error?: string;
+  onEdit: (n: FieldName) => void;
+  children: (props: {
+    id: string;
+    name: FieldName;
+    required?: boolean;
+    'aria-invalid'?: true;
+    'aria-describedby'?: string;
+    onInput: () => void;
+  }) => ReactNode;
+};
+
+/** Rótulo + campo + mensagem de erro ligada por aria-describedby. */
+function Field({ id, name, label, required, error, onEdit, children }: FieldProps) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>
+        {label}
+        {required && <span className="req"> (obrigatório)</span>}
+      </label>
+      {children({
+        id,
+        name,
+        required,
+        'aria-invalid': error ? true : undefined,
+        'aria-describedby': error ? `${id}-erro` : undefined,
+        onInput: () => onEdit(name),
+      })}
+      {error && <p className="field-error" id={`${id}-erro`}>{error}</p>}
+    </div>
+  );
+}
+
 export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const send = useMagnetic<HTMLButtonElement>();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const clearError = (n: FieldName) => setErrors((e) => (e[n] ? { ...e, [n]: undefined } : e));
 
   useImperativeHandle(ref, () => ({
     open() {
       setSent(false);
+      setErrors({});
       dialog.current?.showModal();
     },
   }), []);
@@ -26,6 +82,13 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    const found = validate(form);
+    setErrors(found);
+    const first = (Object.keys(found) as FieldName[])[0];
+    if (first) {
+      (form.elements.namedItem(first) as HTMLElement).focus();
+      return;
+    }
     setSending(true);
     setTimeout(() => {
       setSending(false);
@@ -42,18 +105,26 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       <button className="close" aria-label="Fechar" onClick={close}>×</button>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} noValidate>
         <div className="dlg-head">
           <p className="tag">Contato</p>
           <h2 id="dt">Como podemos ajudar você?</h2>
           <p>Preencha os campos e retornaremos o contato.</p>
         </div>
         <div className="two">
-          <div><label htmlFor="n">Nome</label><input id="n" name="name" required autoComplete="name" placeholder="Seu nome" /></div>
-          <div><label htmlFor="c">Empresa</label><input id="c" name="company" autoComplete="organization" placeholder="Nome da empresa" /></div>
+          <Field id="n" name="name" label="Nome" required error={errors.name} onEdit={clearError}>
+            {(p) => <input {...p} autoComplete="name" placeholder="Seu nome" />}
+          </Field>
+          <Field id="c" name="company" label="Empresa" onEdit={clearError}>
+            {(p) => <input {...p} autoComplete="organization" placeholder="Nome da empresa" />}
+          </Field>
         </div>
-        <div><label htmlFor="e">E-mail</label><input id="e" name="email" type="email" required autoComplete="email" placeholder="voce@empresa.com.br" /></div>
-        <div><label htmlFor="m">O que você quer resolver?</label><textarea id="m" name="message" required placeholder="Descreva brevemente o seu desafio" /></div>
+        <Field id="e" name="email" label="E-mail" required error={errors.email} onEdit={clearError}>
+          {(p) => <input {...p} type="email" autoComplete="email" placeholder="voce@empresa.com.br" />}
+        </Field>
+        <Field id="m" name="message" label="O que você quer resolver?" required error={errors.message} onEdit={clearError}>
+          {(p) => <textarea {...p} placeholder="Descreva brevemente o seu desafio" />}
+        </Field>
         <button ref={send} className={`btn p lg${sending ? ' loading' : ''}`} type="submit" id="send">
           <span className="lbl">{sending ? 'Enviando…' : 'Enviar mensagem'}</span>
           <span className="spin" aria-hidden="true" />
