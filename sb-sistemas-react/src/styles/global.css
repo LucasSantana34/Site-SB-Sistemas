@@ -370,7 +370,6 @@ summary:hover{color:var(--orange2)}
 .step-n{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-family:var(--font-h);font-weight:800;color:var(--muted);margin-bottom:22px;transition:all .4s cubic-bezier(.2,.8,.2,1)}
 .step h3,.step p{transition:opacity .4s,transform .4s}
 .step p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
-.js .step:not(.on) h3,.js .step:not(.on) p{opacity:.45}
 .step.on .step-n{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.08);box-shadow:0 0 0 6px rgba(242,107,74,.15)}
 
 /* botão voltar ao topo */
@@ -455,6 +454,5 @@ summary:hover{color:var(--orange2)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .chart path[fill="none"]{stroke-dashoffset:0}
   .js .reveal,.js .intro,.js .intro-r,.js h1 .w{opacity:1;transform:none;filter:none}
-  .js .step h3,.js .step p{opacity:1}
   html{scroll-behavior:auto}
 }
