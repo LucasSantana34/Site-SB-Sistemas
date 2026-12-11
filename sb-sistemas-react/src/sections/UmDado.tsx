@@ -16,7 +16,7 @@ const CORES: Record<string, Omit<Celula, 'r' | 'c'>> = {
 const celulas: Celula[] = [];
 for (let r = 0; r < 4; r++) {
   for (let c = 0; c < 6; c++) {
-    if (r === 0 && c === 1) continue; // o título ocupa duas colunas
+    if (r === 0 && (c === 1 || c === 2)) continue; // o título ocupa três colunas
     celulas.push({ r, c, ...(CORES[`${r}-${c}`] ?? { tipo: 'foto' }) });
   }
 }

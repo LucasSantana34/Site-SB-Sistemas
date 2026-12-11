@@ -19,7 +19,7 @@
 @media (hover:hover) and (pointer:fine){.pedaco:hover::before{transform:scale(1.08)}}
 
 .cor{margin:0;padding:clamp(14px,1.4vw,22px);display:flex;flex-direction:column;justify-content:flex-start}
-.titulo{grid-column:span 2;aspect-ratio:auto;background:var(--accent-strong);color:#fff;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:none;text-wrap:wrap}
+.titulo{grid-column:span 3;aspect-ratio:auto;background:var(--accent-strong);color:#fff;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:none;text-wrap:wrap}
 .fato{font-family:var(--font-h);font-size:var(--t-statement);font-weight:700;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;color:var(--on-navy)}
 .fato[data-tom="0"]{background:var(--n1)}
 .fato[data-tom="1"]{background:var(--n3)}
