@@ -29,3 +29,8 @@ src/
 ```
 
 O envio do formulário de contato é simulado em `src/components/ContactDialog.tsx`; troque pelo envio real à sua API.
+
+## Documentação de design
+
+- [Auditoria de design](docs/auditoria/auditoria-design.md) — Impeccable, tasteskill e revisão de movimento, com capturas
+- [Plano de implementação](docs/auditoria/plano-implementacao.md) — fases, tarefas, critérios de aceite e divisão de commits
