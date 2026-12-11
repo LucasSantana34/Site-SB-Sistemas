@@ -1,5 +1,6 @@
 import Cabecalho from '../components/Cabecalho';
 import Rodape from '../components/Rodape';
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 import Abertura from '../sections/Abertura';
 import Problema from '../sections/Problema';
 import Faixa from '../sections/Faixa';
@@ -11,6 +12,7 @@ import Chamada from '../sections/Chamada';
 
 /** Página inicial redesenhada (direção "quadro de blocos"). */
 export default function Inicio() {
+  useRevealOnScroll();
   return (
     <>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>

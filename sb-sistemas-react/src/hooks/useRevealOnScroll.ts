@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { prefersReducedMotion } from '../lib/motion';
 
 /**
- * Anima a entrada dos elementos `.reveal` quando aparecem na tela.
- * Irmãos ganham um pequeno atraso escalonado (0, 55 e 110 ms).
+ * Entrada das partes de cada seção: elementos `.reveal` sobem e aparecem quando chegam à tela,
+ * uma vez só. Irmãos entram em sequência (passo de --stagger, até 8 passos).
+ * Sem IntersectionObserver ou com movimento reduzido, tudo aparece de imediato.
+ * O estado inicial escondido só vale com a classe .js no <html>, então sem script nada some.
  */
 export function useRevealOnScroll() {
   useEffect(() => {
@@ -26,7 +28,7 @@ export function useRevealOnScroll() {
 
     els.forEach((el) => {
       const siblings = Array.from(el.parentElement?.children ?? []).filter((x) => x.classList.contains('reveal'));
-      el.style.transitionDelay = `${(Math.max(0, siblings.indexOf(el)) % 3) * 55}ms`;
+      el.style.setProperty('--ordem', String(Math.min(8, Math.max(0, siblings.indexOf(el)))));
       io.observe(el);
     });
 
