@@ -442,7 +442,8 @@ summary:hover{color:var(--orange2)}
   .steps-line i{transform-origin:top;transform:scaleY(var(--p,0));width:100%;height:100%}
   .step{display:grid;grid-template-columns:50px 1fr;column-gap:20px;padding-bottom:30px}
   .step-n{grid-row:span 2;margin:0}
-  .to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  /* no celular o botão flutuante cobria o texto; o rodapé tem o link "Voltar ao topo" */
+  .to-top{display:none}
   .head{margin-bottom:36px}
   .s1,.s2{position:static;margin-top:12px;animation:none}
   .visual{padding:0}
