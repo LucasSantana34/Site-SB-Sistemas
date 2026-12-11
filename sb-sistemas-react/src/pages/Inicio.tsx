@@ -1,5 +1,6 @@
 import Cabecalho from '../components/Cabecalho';
 import Abertura from '../sections/Abertura';
+import Problema from '../sections/Problema';
 
 /** Página inicial redesenhada (direção "quadro de blocos"). */
 export default function Inicio() {
@@ -9,6 +10,7 @@ export default function Inicio() {
       <Cabecalho />
       <main id="conteudo" tabIndex={-1}>
         <Abertura />
+        <Problema />
       </main>
     </div>
   );
