@@ -24,6 +24,13 @@
   --shadow-lg:0 30px 60px -20px rgba(11,23,48,.35);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-h:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  /* movimento */
+  --ease-out:cubic-bezier(.23,1,.32,1);     /* entradas e respostas */
+  --ease-in-out:cubic-bezier(.77,0,.175,1); /* movimento na tela */
+  --dur-press:140ms;   /* :active */
+  --dur-ui:200ms;      /* hover, troca de aba, dropdown */
+  --dur-enter:450ms;   /* entrada de seção */
+  --stagger:55ms;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#08111F;--bg-alt:#0C1729;--ink:#EEF2FA;--muted:#9AA7C2;--line:#1E2C47;--card:#0F1C33;--soft:#2A1B1A;--danger:#FF8A80}}
