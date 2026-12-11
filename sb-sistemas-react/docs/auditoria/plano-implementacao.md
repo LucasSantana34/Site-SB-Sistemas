@@ -1,20 +1,20 @@
 # Plano de implementação — design do site SB Sistemas
 
-Base: [auditoria-design.md](auditoria-design.md) (11/12/2026). Cada tarefa cita os achados que resolve pelo número da tabela consolidada da auditoria (§5), ex.: **[#1]**.
+Base: [auditoria-design.md](auditoria-design.md) e [testes-complementares.md](testes-complementares.md) (11/12/2026). Cada tarefa cita os achados que resolve pelo número da tabela consolidada da auditoria (§5), ex.: **[#1]**.
 
 ## Visão geral
 
 O trabalho se divide em dois trilhos:
 
-- **Trilho A — Refinamento (Fases 1–3).** Corrige bugs, acessibilidade, movimento e organização do CSS **sem mudar a cara do site**. Não depende de nenhum insumo novo e pode começar já. Leva a nota técnica de 13/20 para ~17/20.
+- **Trilho A — Refinamento (Fases 1–3).** Corrige bugs, acessibilidade, movimento e organização do CSS **sem mudar a cara do site**. Não depende de nenhum insumo novo e pode começar já. Leva a nota técnica de 11/20 para ~17/20 e o Lighthouse móvel de 75 para ≥ 90.
 - **Trilho B — Redesenho (Fase 4).** Troca o vocabulário de template por uma direção própria. É o único caminho para a página sair da faixa 5–6,5 na crítica visual, mas **depende da Fase 0** (material real da SB). Sem fotos, telas e cases reais, o redesenho só troca um template por outro.
 
 | Fase | Objetivo | Depende de | Esforço estimado | Nota esperada ao fim |
 | --- | --- | --- | --- | --- |
 | 0 | Decisões e insumos | Equipe SB | 1–2 semanas (calendário) | — |
-| 1 | Correções bloqueantes e AA | — | 0,5–1 dia | Impeccable ~15/20 |
-| 2 | Movimento com propósito | Fase 1 | 1 dia | Impeccable ~16/20 |
-| 3 | Sistema: tokens, tipo, CSS | Fase 2 | 1,5–2 dias | Impeccable ~17/20 |
+| 1 | Correções bloqueantes e AA | — | 2–3 dias | Impeccable ~14/20 |
+| 2 | Movimento com propósito | Fase 1 | 1 dia | Impeccable ~15/20 |
+| 3 | Sistema: tokens, tipo, CSS, desempenho | Fase 2 | 2–3 dias | Impeccable ~17/20 · Lighthouse móvel ≥ 90 |
 | 4 | Redesenho (direção "quadro de blocos") | Fases 0 e 3 | 6–9 dias | taste ≥ 7,5 · 0 FAIL |
 | 5 | Verificação contínua | todas | 0,5 dia + por fase | — |
 
@@ -65,12 +65,22 @@ Preserva o visual atual. Cada tarefa é pequena e isolada.
 
 | Tarefa | Resolve | Arquivos | Mudança | Critério de aceite | Commits |
 | --- | --- | --- | --- | --- | --- |
-| **1.1** Botões do hero no celular | [#1] P0 | `src/styles/global.css` (bloco `@media (max-width:600px)`) | `.btns .btn{flex:1 1 auto}` (base pelo conteúdo) | Em 390 px, `scrollWidth ≤ clientWidth` nos dois botões; texto inteiro visível; os botões quebram linha se não couberem | 1 |
+| **1.1** Hero cortado no celular | [#1] P0 | `src/styles/global.css` (`.hero .wrap`, `.split`, bloco `@media (max-width:600px)`) | `grid-template-columns: minmax(0,1fr)` nas grades do hero e da seção Diferenciais; `.btns .btn{flex:1 1 auto}` | Em 320, 336, 376 e 390 px nenhum texto do hero passa da borda; `scrollWidth ≤ clientWidth` em todos os `.btn`; em 640 px (zoom 200%) a seção Diferenciais começa dentro da margem | 2 (grade; botões) |
 | **1.2** Contraste dos botões de ação | [#2] P1 | `global.css` (`:root`, `.btn.p`, `.btn.p:hover`) | Novo token `--accent-fill:#C8401A` (hover `#B93A15`); `.btn.p` usa `--accent-fill`; `--orange` continua para destaques sobre fundo escuro | Contraste ≥ 4,5:1 em todos os `.btn.p` nos dois modos | 1 (token + uso) |
 | **1.3** Títulos fora da hierarquia | [#3] P1 | `Header.tsx`, `Footer.tsx`, `ContactDialog.tsx`, `global.css` | Grupos do submenu e rodapé: `h4` → `<p class="group-title" id=…>` + `aria-labelledby` no contêiner dos links; título do diálogo `h3` → `h2` (estilo mantido via classe) | Esboço de títulos começa no `h1`; nenhum nível pulado; visual idêntico | 3 (um por componente) |
 | **1.4** Áreas de toque | [#4] P1 | `global.css` (`.filters button`, `footer a`, `.contact a`, `.bottom a`) | `min-height:44px` / `padding-block` | Nenhum alvo interativo < 44 px fora do texto corrido, medido em 390 px | 1 |
 | **1.5** Tabela de resultados no celular | [#10] P2 | `Results.tsx`, `global.css` | Abaixo de 600 px, cada `tr` vira bloco empilhado com rótulos (`data-label` + `::before`) | Sem rolagem lateral em `.wide` a 390 px; leitor de tela ainda lê como tabela | 1 |
 | **1.6** Rótulo da faixa colado na borda | P3 | `global.css` (`.strip p`) | `padding-inline: 20px` | ≥ 16 px da borda em 390 px | 1 |
+| **1.7** Esc nos menus | [#20] P1 | `Header.tsx`, `global.css` | `keydown` Esc fecha submenu e menu móvel, devolve o foco ao botão e põe `aria-expanded="false"`; remover a abertura por `:focus-within` (o submenu só abre por clique/Enter) | Esc fecha os dois; Tab a partir de "Soluções" fechado vai direto para "Processo" | 2 (Esc; foco do submenu) |
+| **1.8** Contraste das etapas do processo | [#21] P1 | `global.css` (`.step:not(.on)`) | Trocar `opacity:.45` do texto por destaque só no número/círculo | Título e texto de todas as etapas ≥ 4,5:1 em qualquer posição de rolagem | 1 |
+| **1.9** Cabeçalho com fonte a 200% | [#22] P1 | `global.css` (`.bar`, `.brand`, `.btn.sm`) | Botão sem corte (`white-space:normal` ou largura mínima pelo conteúdo); logo com `white-space:nowrap` e menu recolhendo antes de faltar espaço | Com `html{font-size:200%}` em 1280 px, nenhum texto do cabeçalho cortado ou vazando | 1 |
+| **1.10** Navegação acessível | [#23] P2 | `Header.tsx`, `Footer.tsx`, `App.tsx`, `global.css` | `<nav aria-label="Principal">` e `<nav aria-label="Rodapé">`; link "Pular para o conteúdo" visível no foco, apontando para `<main id="conteudo">` | Leitor lista 2 marcos de navegação; 1º Tab mostra o link de pular | 2 (nav; link de pular) |
+| **1.11** "+" do FAQ fora da leitura | [#24] P2 | `global.css` (`summary::after`) | `content: "+" / ""` (texto alternativo vazio) ou ícone SVG `aria-hidden` | Árvore de acessibilidade das perguntas sem "+" | 1 |
+| **1.12** Anúncio do filtro | [#25] P2 | `Cases.tsx` | Região `role="status"` com "N projetos de <segmento>" atualizada após filtrar | Leitor anuncia a contagem a cada troca | 1 |
+| **1.13** Formulário | [#26] P2 | `ContactDialog.tsx`, `global.css` | Marcar obrigatórios no rótulo; `noValidate` + validação própria com `aria-invalid` e mensagem por `aria-describedby`; campos com `font-size:16px` | Envio vazio mostra mensagens no próprio formulário, lidas pelo leitor; nenhum campo < 16 px | 2 (validação; fonte) |
+| **1.14** Alto contraste | [#27] P2 | `global.css` (`@media (forced-colors: active)`) | Aba selecionada e filtro ativo com borda/sublinhado em `Highlight`; `forced-color-adjust:none` no ponto do logo; cartões flutuantes com fundo `Canvas` | Em `forced-colors: active`, aba e filtro ativos distinguíveis; nenhum texto sobreposto | 1 |
+| **1.15** Letreiro acessível | [#28] P2 | `SegmentsStrip.tsx`, `global.css` | Lista de setores lida uma vez (cópia `sr-only` sem duplicata); cor do texto com ≥ 4,5:1 no modo claro, sem `opacity` | Leitor lê os 6 setores; axe sem `color-contrast` no letreiro | 1 |
+| **1.16** Ajustes menores | [#32] P3 | `App.tsx`/`Home.tsx`, `Differentials.tsx`, `global.css` | CTA dentro do `<main>`; números das abas com `aria-hidden`; botão "voltar ao topo" sem cobrir texto no celular; cabeçalho mais baixo com `@media (orientation: landscape) and (max-height: 500px)` | axe sem `region`; abas lidas sem "01"; ação principal visível no 1º screen na horizontal | 1 por ajuste (4) |
 
 **Verificação da fase:** rodar a suíte de interações (Fase 5.1) + medição de contraste/alvos; nenhuma regressão visual além das intencionais (comparar capturas).
 
@@ -106,6 +116,9 @@ Prepara o terreno para a Fase 4 — é aqui que o CSS deixa de ser um arquivo ú
 | **3.3** Cabeçalho sólido | [#13] | `global.css` (`.top`) | Fundo opaco `var(--navy)`, sem `backdrop-filter`, sem borda inferior | Títulos não aparecem por trás do cabeçalho | 1 |
 | **3.4** CSS por componente | [#12] | `src/styles/*`, `src/components/*`, `src/sections/*` | Migrar para CSS Modules (suporte nativo do Vite): `global.css` fica com reset, tokens e utilitários; cada componente importa o seu `.module.css`; consolidar as regras duplicadas (`.stat`, `[role=tab]`, `.case`, `.to-top`) | Nenhuma classe definida em dois arquivos; visual idêntico (diferença de captura ≈ 0) | 1 por componente/seção (~14) |
 | **3.5** Documentar o sistema | — | `DESIGN.md` (raiz do app) | `$impeccable document` gera o `DESIGN.md` a partir do código já limpo | `DESIGN.md` no repositório, coerente com os tokens | 1 |
+| **3.6** Fontes no próprio site | [#29] | `index.html`, `src/styles/`, `package.json` | Trocar o CSS do Google Fonts por `@fontsource-variable/inter` e `@fontsource/plus-jakarta-sans` (só os pesos usados), com `preload` dos 2 arquivos do primeiro screen | Lighthouse móvel sem "render-blocking" de fonte; FCP ≤ 1,0 s no perfil 4G | 2 (dependências; troca no HTML/CSS) |
+| **3.7** Renderização sob demanda | [#30] | `global.css`, `App.tsx` | `content-visibility:auto` + `contain-intrinsic-size` nas seções abaixo da dobra; rotas futuras com `React.lazy()` | Lighthouse móvel: TBT < 300 ms e Performance ≥ 90; âncoras do menu continuam rolando até o lugar certo | 2 |
+| **3.8** robots e sitemap | [#31] | `public/robots.txt`, `public/sitemap.xml` | Arquivos estáticos com a URL de produção | Lighthouse SEO 100 | 1 |
 
 **Verificação do Trilho A:** reexecutar inspetor, lint e detector; a auditoria técnica deve chegar a ~17/20. A crítica visual **não** deve mudar muito — isso é esperado e é o motivo do Trilho B.
 
@@ -194,7 +207,8 @@ O que **preservar** do código atual: `ContactDialog` (com o envio real ligado),
 | **5.1** Trazer os testes de interação para o projeto | Mover o script usado na auditoria para `sb-sistemas-react/e2e/` com `@playwright/test` (dependência de dev), script `npm run test:e2e` | 2 (dependência; testes) |
 | **5.2** Checagens de design | Scripts `npm run check:design` → lint da tasteskill + `impeccable detect`; executar antes de cada PR | 1 |
 | **5.3** Antes/depois | Ao fim de cada fase, `inspect.mjs --out .taste-skill/after-faseN`; anexar a tabela de medições ao PR | — |
-| **5.4** O que nenhuma ferramenta cobre | Teste manual em iPhone (Safari) e Android (Chrome) físicos; NVDA no Windows; zoom de texto a 200%; Lighthouse em 4G simulado | — |
+| **5.4** Testes complementares automatizados | Levar para `e2e/` os testes de [testes-complementares.md](testes-complementares.md): axe-core por estado, percurso de teclado, zoom/reflow/espaçamento, 9 dispositivos emulados, alto contraste; Lighthouse CI com orçamento (Performance ≥ 90 no móvel) | 3 (axe+teclado; zoom+dispositivos; Lighthouse CI) |
+| **5.5** O que nenhuma ferramenta cobre | Teste manual em iPhone (Safari) e Android (Chrome) físicos (zoom ao focar campos, barra de endereço, áreas seguras); NVDA + Edge no Windows e VoiceOver no iPhone | — |
 
 ---
 
