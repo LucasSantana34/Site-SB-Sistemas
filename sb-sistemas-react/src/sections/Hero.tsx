@@ -1,8 +1,7 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { Icon } from '../components/Icon';
 import { heroPoints } from '../data/content';
 import { useOpenContact } from '../context/ContactDialogContext';
-import { pointerEffectsEnabled } from '../lib/motion';
 
 const TITLE = 'Integre seus sistemas';
 const TITLE_HL = 'sem parar a operação';
@@ -11,44 +10,9 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Hero() {
   const openContact = useOpenContact();
-  const hero = useRef<HTMLDivElement>(null);
-  const mock = useRef<HTMLDivElement>(null);
-  const s1 = useRef<HTMLDivElement>(null);
-  const s2 = useRef<HTMLDivElement>(null);
-
-  // Painel 3D e cartões em paralaxe seguindo o cursor
-  useEffect(() => {
-    const h = hero.current, m = mock.current, a = s1.current, b = s2.current;
-    if (!h || !m || !a || !b || !pointerEffectsEnabled) return;
-    const move = (e: PointerEvent) => {
-      const r = h.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      m.style.setProperty('--ry', `${-8 + x * 12}deg`);
-      m.style.setProperty('--rx', `${4 - y * 10}deg`);
-      a.style.setProperty('--px', `${x * -22}px`);
-      a.style.setProperty('--py', `${y * -16}px`);
-      b.style.setProperty('--px', `${x * 18}px`);
-      b.style.setProperty('--py', `${y * 14}px`);
-    };
-    const leave = () => {
-      m.style.removeProperty('--ry');
-      m.style.removeProperty('--rx');
-      [a, b].forEach((s) => {
-        s.style.setProperty('--px', '0px');
-        s.style.setProperty('--py', '0px');
-      });
-    };
-    h.addEventListener('pointermove', move);
-    h.addEventListener('pointerleave', leave);
-    return () => {
-      h.removeEventListener('pointermove', move);
-      h.removeEventListener('pointerleave', leave);
-    };
-  }, []);
 
   return (
-    <div className="hero" id="inicio" ref={hero}>
+    <div className="hero" id="inicio">
       <div className="hero-bg" aria-hidden="true" />
       <div className="wrap">
         <div className="hero-copy">
@@ -69,7 +33,7 @@ export default function Hero() {
         </div>
 
         <div className="visual intro-r" role="img" aria-label="Ilustração de um painel de gestão integrado">
-          <div className="mock" ref={mock}>
+          <div className="mock">
             <div className="mock-bar"><i /><i /><i /><span>painel.sbsistemas</span></div>
             <div className="mock-body">
               <aside className="mock-side"><b /><span className="on" /><span /><span /><span /></aside>
@@ -95,11 +59,11 @@ export default function Hero() {
               </div>
             </div>
           </div>
-          <div className="stat s1" ref={s1}>
+          <div className="stat s1">
             <span className="stat-ic"><Icon name="code" /></span>
             <div><b>Sob medida</b><span>para o seu processo</span></div>
           </div>
-          <div className="stat s2" ref={s2}>
+          <div className="stat s2">
             <span className="stat-ic"><Icon name="plug" /></span>
             <div><b>Integrado</b><span>um dado, vários setores</span></div>
           </div>
