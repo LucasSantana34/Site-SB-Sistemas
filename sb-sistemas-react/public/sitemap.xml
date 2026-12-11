@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- URL de produção suposta; confirmar com a SB (docs/decisoes.md) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.sbsistemas.com.br/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+</urlset>
