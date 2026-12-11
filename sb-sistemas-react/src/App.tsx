@@ -17,6 +17,7 @@ export default function App() {
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Header />
       <Routes>
+        {/* A página inicial é carregada junto; páginas novas entram com lazyPage() (src/lib/lazyPage.tsx). */}
         <Route path="/" element={<Home />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
