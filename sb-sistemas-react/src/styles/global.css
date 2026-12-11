@@ -247,7 +247,7 @@ details p{margin:-6px 0 22px;color:var(--muted)}
 footer{background:var(--navy);color:#9AA7C2;padding:72px 0 28px;font-size:.93rem}
 footer .brand{color:#fff;margin-bottom:16px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
-footer h4{color:#fff;margin:0 0 16px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-family:var(--font)}
+footer .group-title{color:#fff;margin:0 0 16px;max-width:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-family:var(--font)}
 footer a{display:block;text-decoration:none;padding:4px 0;transition:color .2s}
 footer a:hover{color:#fff}
 footer p{margin:0 0 10px;max-width:32ch}
