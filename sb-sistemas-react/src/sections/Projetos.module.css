@@ -12,7 +12,7 @@
 /* a faixa vai até a borda da tela e corta a última tela */
 .faixa{display:flex;gap:var(--gap);overflow:hidden;border-radius:var(--r) 0 0 var(--r)}
 .faixa:focus-visible{outline-offset:4px}
-.legenda{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin:0;padding-right:var(--edge);font-size:var(--t-small);color:var(--text-muted)}
+.legenda{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin:0;padding-right:28px;font-size:var(--t-small);color:var(--text-muted)}
 .legenda span:last-child{text-align:right}
 .nome{color:var(--text);font-weight:600}
 
