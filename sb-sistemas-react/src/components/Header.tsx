@@ -55,8 +55,8 @@ export default function Header() {
             </button>
             <div className="drop">
               {solutionsMenu.map((group) => (
-                <div key={group.title}>
-                  <h4>{group.title}</h4>
+                <div key={group.title} role="group" aria-labelledby={`grp-${group.title}`}>
+                  <p className="group-title" id={`grp-${group.title}`}>{group.title}</p>
                   {group.links.map((l) => (
                     <a key={l.title} href={l.href} onClick={closeAll}>
                       <Icon name={l.icon} />
