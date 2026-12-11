@@ -203,7 +203,7 @@ td:first-child::before{content:"";position:absolute;left:28px;top:31px;width:8px
 
 /* ---------- cases ---------- */
 .filters{display:inline-flex;gap:4px;flex-wrap:wrap;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.filters button{font:600 .88rem var(--font);padding:9px 16px;border-radius:8px;border:0;background:none;color:var(--muted);cursor:pointer;transition:all .2s}
+.filters button{font:600 .88rem var(--font);min-height:44px;padding:9px 16px;border-radius:8px;border:0;background:none;color:var(--muted);cursor:pointer;transition:all .2s}
 .filters button:hover{color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -248,13 +248,13 @@ footer{background:var(--navy);color:#9AA7C2;padding:72px 0 28px;font-size:.93rem
 footer .brand{color:#fff;margin-bottom:16px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08)}
 footer .group-title{color:#fff;margin:0 0 16px;max-width:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-family:var(--font)}
-footer a{display:block;text-decoration:none;padding:4px 0;transition:color .2s}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none;padding:0;transition:color .2s}
 footer a:hover{color:#fff}
 footer p{margin:0 0 10px;max-width:32ch}
 .contact p{display:flex;gap:10px;align-items:center}
 .contact .ic{width:16px;height:16px;color:var(--orange)}
-.contact a{display:inline;padding:0}
-.bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:.85rem}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:.85rem}
 
 /* ---------- modal ---------- */
 dialog{border:0;border-radius:20px;padding:36px;width:min(540px,94vw);background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg)}
