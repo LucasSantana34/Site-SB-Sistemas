@@ -12,7 +12,7 @@
 .colunas ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));column-gap:40px}
 .rodape a{color:var(--on-navy-muted);text-decoration:none}
 .rodape a:hover{color:var(--on-navy);text-decoration:underline;text-underline-offset:4px}
-.colunas li a,.contato a{display:inline-flex;align-items:center;min-height:44px}
+.colunas li a,.contato a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 address{font-style:normal;display:grid;justify-items:start}
 address span{min-height:44px;display:flex;align-items:center}
 
