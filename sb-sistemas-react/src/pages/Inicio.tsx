@@ -4,6 +4,7 @@ import Problema from '../sections/Problema';
 import Faixa from '../sections/Faixa';
 import Processo from '../sections/Processo';
 import UmDado from '../sections/UmDado';
+import Projetos from '../sections/Projetos';
 
 /** Página inicial redesenhada (direção "quadro de blocos"). */
 export default function Inicio() {
@@ -17,6 +18,7 @@ export default function Inicio() {
         <Faixa />
         <Processo />
         <UmDado />
+        <Projetos />
       </main>
     </div>
   );
