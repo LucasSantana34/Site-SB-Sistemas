@@ -196,7 +196,8 @@ h1 .hl{color:var(--orange)}
 [role=tab][aria-selected=true] span{color:var(--orange)}
 .panels{position:relative;min-height:320px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:44px}
 .panel{display:none;font-size:1.12rem;color:#C9D3E7;line-height:1.7}
-.panel.on{display:block;animation:fade .35s ease-out}
+.panel.on{display:block;animation:fadein 150ms var(--ease-out)}
+@keyframes fadein{from{opacity:0}}
 .panel h3{font-size:1.75rem;color:#fff;margin:26px 0 14px;letter-spacing:-.02em}
 .panel .ib{background:rgba(242,107,74,.15);color:var(--orange)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -342,16 +343,9 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .list li:hover b{color:var(--orange)}
 
 
-/* abas com avanço automático */
-[role=tab]{position:relative;overflow:hidden}
-[role=tab]::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
-.auto [role=tab][aria-selected=true]::after{animation:tabprog 6s linear forwards}
-.auto:hover [role=tab]::after,.auto.paused [role=tab]::after{animation-play-state:paused}
-@keyframes tabprog{to{transform:scaleX(1)}}
+/* abas */
 [role=tab] span{transition:transform .3s}
 [role=tab]:hover span{transform:translateX(3px)}
-.panel.on h3,.panel.on p,.panel.on .ib{animation:fade .5s cubic-bezier(.2,.8,.2,1) both}
-.panel.on h3{animation-delay:.06s}.panel.on p{animation-delay:.12s}
 
 /* filtro de cases animado */
 .case.out{animation:caseOut .22s ease-in forwards}

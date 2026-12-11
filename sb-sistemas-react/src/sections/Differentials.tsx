@@ -1,30 +1,14 @@
-import { useEffect, useRef, useState, type AnimationEvent, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Icon } from '../components/Icon';
 import { differentials } from '../data/content';
 
-/**
- * Abas com avanço automático: a barra de cada aba anima (CSS `tabprog`) e,
- * ao terminar, passa para a próxima. Qualquer interação do usuário desliga o modo automático.
- */
+/** Abas de diferenciais: o painel só troca por ação de quem lê (clique ou setas). */
 export default function Differentials() {
   const [selected, setSelected] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const [paused, setPaused] = useState(() => 'IntersectionObserver' in window);
-  const tablist = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const count = differentials.length;
 
-  // Só avança enquanto a lista de abas está visível
-  useEffect(() => {
-    const el = tablist.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([en]) => setPaused(!en.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   const choose = (i: number, focus = false) => {
-    setAuto(false);
     setSelected(i);
     if (focus) tabs.current[i]?.focus();
   };
@@ -36,13 +20,6 @@ export default function Differentials() {
     choose((i + step + count) % count, true);
   };
 
-  const onAnimationEnd = (e: AnimationEvent) => {
-    if (e.animationName !== 'tabprog' || !auto) return;
-    setSelected((i) => (i + 1) % count);
-  };
-
-  const listClass = [auto && 'auto', paused && 'paused'].filter(Boolean).join(' ') || undefined;
-
   return (
     <section className="dark" id="diferenciais">
       <div className="wrap split">
@@ -50,7 +27,7 @@ export default function Differentials() {
           <p className="tag">Por que a SB Sistemas</p>
           <h2>Como apoiamos a sua operação</h2>
           <p className="lead">Escolha um tema para ver como trabalhamos.</p>
-          <div role="tablist" aria-label="Diferenciais" className={listClass} ref={tablist} onAnimationEnd={onAnimationEnd}>
+          <div role="tablist" aria-label="Diferenciais">
             {differentials.map((d, i) => (
               <button
                 key={d.tab}
