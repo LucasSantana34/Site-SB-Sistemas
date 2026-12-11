@@ -1,0 +1,57 @@
+/* primeira tela: a faixa do nome e, abaixo, três colunas que preenchem o resto da altura */
+.abertura{
+  --faixa:clamp(120px,12vw,170px);
+  grid-template-rows:var(--faixa) minmax(520px,calc(100svh - 64px - var(--faixa) - 2 * var(--gap)));
+  padding-top:var(--gap);padding-bottom:0;
+}
+.faixa{grid-column:1/-1;display:flex;align-items:center;justify-content:center;padding:0}
+.nome{margin:0;max-width:none;font-family:var(--font-h);font-size:min(var(--t-display),calc(var(--faixa) * 1.08));font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--on-navy)}
+
+.trilhoEsq{grid-column:1/4;display:grid;grid-template-rows:1fr auto;gap:var(--gap);min-height:0}
+.fotoCartao{min-height:0}
+.fatos{margin:0;padding:var(--pad);list-style:none;display:grid;gap:10px;font-size:var(--t-body);line-height:1.35}
+.fatos li{padding-left:18px;position:relative}
+.fatos li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+
+.centro{grid-column:4/10;position:relative;display:grid;min-height:0}
+.foto{grid-area:1/1}
+.frase{grid-area:1/1;align-self:end;background:var(--ground);margin:0;padding:var(--pad) var(--pad) calc(var(--pad) + 4px);border-radius:var(--r) var(--r) 0 0}
+.frase p{margin:0;max-width:30ch;font-family:var(--font-h);font-size:var(--t-statement);font-weight:700;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+
+.trilhoDir{grid-column:10/13;margin:0;padding:0;list-style:none;display:grid;grid-template-rows:repeat(6,1fr);gap:var(--gap);min-height:0}
+.setor{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:14px 18px;color:var(--on-navy)}
+.setor[data-tom="0"]{background:var(--n5);color:var(--n1)}
+.setor[data-tom="1"]{background:var(--n4)}
+.setor[data-tom="2"]{background:var(--n3)}
+.setor[data-tom="3"]{background:var(--n2)}
+.setor[data-tom="4"]{background:var(--n1)}
+.setorNome{font-size:var(--t-small);font-weight:600;opacity:1}
+.setor:not([data-tom="0"]) .setorNome{color:var(--on-navy-muted)}
+.setorValor{font-size:var(--t-body);font-weight:600;line-height:1.3}
+.acao{display:flex;align-items:center;padding:14px 18px}
+.acao button{width:100%}
+
+/* tablet: o trilho esquerdo sai, a foto e os setores dividem a largura */
+@media (max-width:64em){
+  .abertura{grid-template-rows:var(--faixa) auto auto}
+  .trilhoEsq{grid-column:1/-1;grid-row:3;grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .fotoCartao{min-height:200px}
+  .centro{grid-column:1/8;min-height:560px}
+  .trilhoDir{grid-column:8/13}
+}
+
+/* celular: duas colunas; nome, foto e frase, setores em pares, ação larga */
+@media (max-width:37.5em){
+  .abertura{--faixa:110px;grid-template-rows:none}
+  .nome{font-size:17.5vw}
+  .centro{grid-column:1/-1;min-height:0;grid-template-rows:auto auto}
+  .foto{grid-area:1/1;aspect-ratio:4/3}
+  .frase{grid-area:2/1;border-radius:0 0 var(--r) var(--r)}
+  .trilhoDir{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .setor{min-height:96px}
+  .setor[data-tom="4"],.acao{grid-column:1/-1}
+  .trilhoEsq{grid-column:1/-1;grid-row:auto;grid-template-columns:1fr;order:3}
+  .centro{order:1}
+  .trilhoDir{order:2}
+  .fotoCartao{min-height:0;aspect-ratio:2/1}
+}
