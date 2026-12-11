@@ -20,3 +20,5 @@
   .barra>:last-child{display:none}
 }
 @media (orientation:landscape) and (max-height:31.25em){.barra{position:relative}}
+/* resposta ao toque nos links e no botão do menu */
+.links a:active,.burger:active{background:var(--n3)}

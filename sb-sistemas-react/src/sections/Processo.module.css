@@ -35,3 +35,6 @@
   .corpo p{grid-column:1}
   .corpo img{grid-column:1;aspect-ratio:16/9;height:auto}
 }
+/* resposta ao toque nas faixas fechadas */
+.etapa:not([data-aberta]) .nome button{transition:background-color var(--dur-ui) ease}
+.etapa:not([data-aberta]) .nome button:active{background:color-mix(in srgb,#fff 16%,transparent)}

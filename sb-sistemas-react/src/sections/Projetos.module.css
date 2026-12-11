@@ -26,3 +26,7 @@
   .legenda{grid-template-columns:1fr auto}
   .legenda span:nth-child(2){display:none}
 }
+/* resposta ao toque nos filtros */
+.filtros button{transition:color var(--dur-ui) ease,transform var(--dur-press) var(--ease-out)}
+.filtros button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.filtros button:active{transform:none}}
