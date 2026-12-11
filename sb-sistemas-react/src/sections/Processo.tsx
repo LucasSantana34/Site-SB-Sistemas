@@ -13,11 +13,11 @@ export default function Processo() {
   const [aberta, setAberta] = useState(0);
   return (
     <section id="processo" className={`board ${styles.secao}`} aria-labelledby="titulo-processo">
-      <div className={`tile ${styles.intro}`}>
+      <div className={`tile reveal ${styles.intro}`}>
         <h2 id="titulo-processo">{processo.titulo}</h2>
       </div>
-      <p className={`tile ${styles.apoio}`}>{processo.apoio}</p>
-      <ol className={styles.etapas}>
+      <p className={`tile reveal ${styles.apoio}`}>{processo.apoio}</p>
+      <ol className={`reveal ${styles.etapas}`}>
         {processo.etapas.map((e, i) => {
           const open = i === aberta;
           const f = FOTOS[i];

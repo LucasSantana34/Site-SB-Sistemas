@@ -9,15 +9,15 @@ export default function Chamada() {
   const f = fotos.embalagem;
   return (
     <section className={`board ${styles.linha}`} aria-labelledby="titulo-chamada">
-      <div className={`tile tile-media ${styles.lado} ${styles.esq}`}>
+      <div className={`tile tile-media reveal ${styles.lado} ${styles.esq}`}>
         <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
       </div>
-      <div className={`tile tile-accent ${styles.centro}`}>
+      <div className={`tile tile-accent reveal ${styles.centro}`}>
         <h2 id="titulo-chamada">{chamada.titulo}</h2>
         <p>{chamada.apoio}</p>
         <button className="button button-light" onClick={openContact}>{chamada.acao}</button>
       </div>
-      <div className={`tile tile-navy ${styles.lado} ${styles.dir}`} aria-hidden="true" />
+      <div className={`tile tile-navy reveal ${styles.lado} ${styles.dir}`} aria-hidden="true" />
     </section>
   );
 }

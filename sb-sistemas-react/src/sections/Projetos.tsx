@@ -28,7 +28,7 @@ export default function Projetos() {
       </div>
       <ul className={styles.lista}>
         {lista.map((p) => (
-          <li key={p.nome} className={styles.projeto}>
+          <li key={p.nome} className={`reveal ${styles.projeto}`}>
             <div className={styles.faixa} tabIndex={0} role="group" aria-label={`Telas do projeto ${p.nome}`}>
               {p.telas.map((t, i) => <FragmentoUI key={i} f={t} />)}
             </div>

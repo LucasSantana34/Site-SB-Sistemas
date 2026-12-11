@@ -10,7 +10,7 @@ export default function Duvidas() {
       </div>
       <dl className={styles.lista}>
         {faq.map((f) => (
-          <div key={f.q} className={styles.faixa}>
+          <div key={f.q} className={`reveal ${styles.faixa}`}>
             <dt>{f.q}</dt>
             <dd>{f.a}</dd>
           </div>

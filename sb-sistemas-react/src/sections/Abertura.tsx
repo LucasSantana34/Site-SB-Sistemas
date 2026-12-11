@@ -48,7 +48,7 @@ export default function Abertura() {
         <div className={`tile tile-media ${styles.fotoCartao}`}>
           <img src={c.src} width={c.width} height={c.height} alt={c.alt} />
         </div>
-        <ul className={`tile ${styles.fatos}`}>
+        <ul className={`tile reveal ${styles.fatos}`}>
           {abertura.fatos.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </div>
@@ -73,7 +73,7 @@ export default function Abertura() {
 
       <ol className={styles.trilhoDir} aria-label="Setores da empresa">
         {setores.map((s, i) => (
-          <li key={s.nome} className={`tile ${styles.setor}`} data-tom={i} data-feito={i <= passo || undefined}>
+          <li key={s.nome} className={`tile reveal ${styles.setor}`} data-tom={i} data-feito={i <= passo || undefined}>
             <span className={styles.setorNome}>
               {s.nome}
               {i <= passo && <span className={styles.tempo}>{fmt(PASSO_MS * (i + 1))}</span>}
@@ -81,7 +81,7 @@ export default function Abertura() {
             <span key={i <= passo ? 'depois' : 'antes'} className={styles.setorValor}>{i <= passo ? s.depois : s.antes}</span>
           </li>
         ))}
-        <li className={`tile tile-accent ${styles.acao}`}>
+        <li className={`tile tile-accent reveal ${styles.acao}`}>
           <button className="button button-light" onClick={openContact}>Fale com um especialista</button>
         </li>
       </ol>

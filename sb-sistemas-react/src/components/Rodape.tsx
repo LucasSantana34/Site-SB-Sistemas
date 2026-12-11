@@ -15,7 +15,7 @@ export default function Rodape() {
       <p className="sr-only">SB Sistemas</p>
       <div className={styles.marca} aria-hidden="true">
         {LETRAS.map((l, i) => (
-          <span key={i} style={{ height: `${ALTURAS[i]}%`, background: TONS[i] }} data-espaco={i === 2 || undefined}>{l}</span>
+          <span key={i} className="reveal" style={{ height: `${ALTURAS[i]}%`, background: TONS[i] }} data-espaco={i === 2 || undefined}>{l}</span>
         ))}
       </div>
 

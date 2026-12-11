@@ -32,10 +32,10 @@ export default function UmDado() {
         <div className={styles.tabuleiro} style={estilo}>
           {celulas.map((x) => {
             const pos = { '--r': x.r, '--c': x.c } as CSSProperties;
-            if (x.tipo === 'foto') return <span key={`${x.r}-${x.c}`} className={styles.pedaco} style={pos} aria-hidden="true" />;
-            if (x.tipo === 'titulo') return <h2 key="t" id="titulo-umdado" className={`${styles.cor} ${styles.titulo}`}>{umDado.titulo}</h2>;
-            if (x.tipo === 'acao') return <div key="a" className={`${styles.cor} ${styles.acao}`}><a className="button button-light" href="#projetos">{umDado.acao}</a></div>;
-            return <p key={`f${x.fato}`} className={`${styles.cor} ${styles.fato}`} data-tom={x.fato}>{umDado.fatos[x.fato!]}</p>;
+            if (x.tipo === 'foto') return <span key={`${x.r}-${x.c}`} className={`reveal ${styles.pedaco}`} style={pos} aria-hidden="true" />;
+            if (x.tipo === 'titulo') return <h2 key="t" id="titulo-umdado" className={`reveal ${styles.cor} ${styles.titulo}`}>{umDado.titulo}</h2>;
+            if (x.tipo === 'acao') return <div key="a" className={`reveal ${styles.cor} ${styles.acao}`}><a className="button button-light" href="#projetos">{umDado.acao}</a></div>;
+            return <p key={`f${x.fato}`} className={`reveal ${styles.cor} ${styles.fato}`} data-tom={x.fato}>{umDado.fatos[x.fato!]}</p>;
           })}
         </div>
         {/* no celular a foto aparece inteira, com os mesmos blocos abaixo */}
