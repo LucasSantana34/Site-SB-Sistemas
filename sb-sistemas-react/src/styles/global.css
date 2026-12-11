@@ -44,6 +44,7 @@ h3{font-size:1.1rem;font-weight:700}
 
 .tag{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange2);margin:0 0 14px}
 @media (prefers-color-scheme:light){.tag{color:var(--accent-fill)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:var(--orange)}}
 :root[data-theme="light"] .tag{color:var(--accent-fill)}
 .dark .tag{color:var(--orange)}
 .tag::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
