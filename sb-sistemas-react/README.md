@@ -33,4 +33,5 @@ O envio do formulário de contato é simulado em `src/components/ContactDialog.t
 ## Documentação de design
 
 - [Auditoria de design](docs/auditoria/auditoria-design.md) — Impeccable, tasteskill e revisão de movimento, com capturas
+- [Testes complementares](docs/auditoria/testes-complementares.md) — leitor de tela (árvore + axe), teclado, zoom/reflow, Lighthouse 4G, dispositivos emulados, alto contraste
 - [Plano de implementação](docs/auditoria/plano-implementacao.md) — fases, tarefas, critérios de aceite e divisão de commits
