@@ -1,4 +1,4 @@
-import { chamada } from '../data/pagina';
+import { chamada, contato } from '../data/pagina';
 import { fotos } from '../data/fotos';
 import { useOpenContact } from '../context/ContactDialogContext';
 import styles from './Chamada.module.css';
@@ -13,9 +13,16 @@ export default function Chamada() {
         <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
       </div>
       <div className={`tile tile-accent reveal ${styles.centro}`}>
-        <h2 id="titulo-chamada">{chamada.titulo}</h2>
-        <p>{chamada.apoio}</p>
-        <button className="button button-light" onClick={openContact}>{chamada.acao}</button>
+        <div className={styles.texto}>
+          <h2 id="titulo-chamada">{chamada.titulo}</h2>
+          <p>{chamada.apoio}</p>
+          <button className="button button-light" onClick={openContact}>{chamada.acao}</button>
+        </div>
+        <div className={styles.direto}>
+          <p className={styles.rotulo}>Ou fale direto</p>
+          <a href={`mailto:${contato.email}`}>{contato.email}</a>
+          <a href={contato.telefone.href}>{contato.telefone.label}</a>
+        </div>
       </div>
       <div className={`tile tile-navy reveal ${styles.lado} ${styles.dir}`} aria-hidden="true" />
     </section>
