@@ -2,6 +2,17 @@
 
 Base: [auditoria-design.md](auditoria-design.md) e [testes-complementares.md](testes-complementares.md) (11/12/2026). Cada tarefa cita os achados que resolve pelo número da tabela consolidada da auditoria (§5), ex.: **[#1]**.
 
+> **Status: executado em 11/12/2026.** Medições antes e depois, crítica final, desvios e pendências em [resultado.md](resultado.md).
+>
+> | Fase | Situação | Verificação |
+> | --- | --- | --- |
+> | 0 | ✅ Decisões registradas em [decisoes.md](../decisoes.md); `PRODUCT.md` na raiz. Material real: **pendente**, seguiu-se com exemplos marcados | — |
+> | 1 | ✅ Tarefas 1.1–1.16 | 31/31 critérios de aceite |
+> | 2 | ✅ Tarefas 2.1–2.10 | 15/15 critérios de aceite |
+> | 3 | ✅ 3.1–3.3 e 3.6–3.8 antes da Fase 4; 3.4 e 3.5 concluídas junto e depois do redesenho (ver desvios) | Lighthouse celular 75 → 96 já na Fase 3 |
+> | 4 | ✅ Direção "quadro de blocos" implementada; página antiga removida | Inspetor 0 FAIL; crítica 7,2 (meta 7,5 depende de material real) |
+> | 5 | ✅ 5.1–5.4 (`test:e2e`, `test:lighthouse`, `check:design`); 5.5 manual pendente | 51 testes verdes; Lighthouse dentro das metas |
+
 ## Visão geral
 
 O trabalho se divide em dois trilhos:
