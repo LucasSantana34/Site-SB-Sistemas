@@ -67,6 +67,7 @@ export default function Header() {
         >
           <span /><span /><span />
         </button>
+        <nav aria-label="Principal" className="nav">
         <ul className={`menu${menuOpen ? ' show' : ''}`} id="mn">
           <li
             className={dropOpen ? 'open' : undefined}
@@ -100,6 +101,7 @@ export default function Header() {
             </li>
           ))}
         </ul>
+        </nav>
         <button className="btn p sm" onClick={openContact}>Entre em contato</button>
       </div>
       <div className="progress" aria-hidden="true"><span ref={progress} /></div>
