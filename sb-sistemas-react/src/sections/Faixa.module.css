@@ -1,0 +1,3 @@
+.faixa{margin:var(--gap) var(--edge) 0;border-radius:var(--r);background:var(--accent-strong);color:#fff;overflow:hidden;padding:clamp(16px,2vw,28px) 0}
+.trilho{display:flex;width:max-content}
+.texto{flex:none;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em;white-space:nowrap;padding-right:.3em}
