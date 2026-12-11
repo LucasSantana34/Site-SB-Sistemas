@@ -2,6 +2,10 @@
    SB Sistemas — estilos do site
    Cores principais nas variáveis do :root (azul-marinho + laranja).
    ========================================================= */
+/* fontes hospedadas no próprio site (OFL), subconjunto latino que cobre o português */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-var-latin.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/plus-jakarta-sans-var-latin.woff2) format("woff2")}
+
 :root{
   --navy:#0B1730;      /* fundo escuro principal */
   --navy2:#122247;     /* variação do escuro */
