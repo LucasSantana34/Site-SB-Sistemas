@@ -40,7 +40,7 @@ export default function UmDado() {
         </div>
         {/* no celular a foto aparece inteira, com os mesmos blocos abaixo */}
         <div className={styles.celular}>
-          <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
+          <img src={f.src} srcSet={f.srcSet} sizes="100vw" width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
           <div className={styles.blocos}>
             <p className={`${styles.cor} ${styles.titulo}`} aria-hidden="true">{umDado.titulo}</p>
             {umDado.fatos.map((t, i) => <p key={t} className={`${styles.cor} ${styles.fato}`} data-tom={i}>{t}</p>)}

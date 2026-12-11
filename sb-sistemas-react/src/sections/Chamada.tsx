@@ -10,7 +10,7 @@ export default function Chamada() {
   return (
     <section className={`board ${styles.linha}`} aria-labelledby="titulo-chamada">
       <div className={`tile tile-media reveal ${styles.lado} ${styles.esq}`}>
-        <img src={f.src} width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
+        <img src={f.src} srcSet={f.srcSet} sizes="(max-width: 64em) 50vw, 17vw" width={f.width} height={f.height} alt="" loading="lazy" decoding="async" />
       </div>
       <div className={`tile tile-accent reveal ${styles.centro}`}>
         <div className={styles.texto}>

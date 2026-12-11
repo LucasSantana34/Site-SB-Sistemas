@@ -34,7 +34,7 @@ export default function Processo() {
               </h3>
               <div id={`etapa-${i}`} className={styles.corpo} hidden={!open}>
                 <p>{e.texto}</p>
-                <img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
+                <img src={f.src} srcSet={f.srcSet} sizes="(max-width: 56.25em) 100vw, 30vw" width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
               </div>
             </li>
           );

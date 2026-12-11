@@ -46,7 +46,7 @@ export default function Abertura() {
 
       <div className={styles.trilhoEsq}>
         <div className={`tile tile-media ${styles.fotoCartao}`}>
-          <img src={c.src} width={c.width} height={c.height} alt={c.alt} />
+          <img src={c.src} srcSet={c.srcSet} sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 50vw, 25vw" width={c.width} height={c.height} alt={c.alt} loading="lazy" decoding="async" />
         </div>
         <ul className={`tile reveal ${styles.fatos}`}>
           {abertura.fatos.map((x) => <li key={x}>{x}</li>)}
@@ -55,7 +55,7 @@ export default function Abertura() {
 
       <div className={styles.centro}>
         <div className={`tile tile-media ${styles.foto}`}>
-          <img src={f.src} width={f.width} height={f.height} alt={f.alt} fetchPriority="high" />
+          <img src={f.src} srcSet={f.srcSet} sizes="(max-width: 37.5em) 100vw, (max-width: 64em) 58vw, 50vw" width={f.width} height={f.height} alt={f.alt} fetchPriority="high" />
         </div>
         <div className={`tile ${styles.frase}`}>
           <p>{abertura.frase}</p>

@@ -17,7 +17,7 @@ export default function Problema() {
       </div>
       <p className={`tile reveal ${styles.frase} ${styles.f1}`}>{f1}</p>
       <figure className={`tile tile-media reveal ${styles.foto}`}>
-        <img src={f.src} width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
+        <img src={f.src} srcSet={f.srcSet} sizes="(max-width: 64em) 100vw, 50vw" width={f.width} height={f.height} alt={f.alt} loading="lazy" decoding="async" />
       </figure>
       <div className={`tile reveal ${styles.lista}`}>
         <h3>{problema.sinaisTitulo}</h3>
