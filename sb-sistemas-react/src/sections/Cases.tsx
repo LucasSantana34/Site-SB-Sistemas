@@ -9,7 +9,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   ...caseSegments.map((s) => ({ value: s, label: s })),
 ];
 
-const OUT_DURATION = 220;
+const OUT_DURATION = 150;
 
 export default function Cases() {
   const [pressed, setPressed] = useState<Filter>('todos'); // botão marcado

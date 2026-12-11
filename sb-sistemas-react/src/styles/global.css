@@ -348,10 +348,10 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 [role=tab]:hover span{transform:translateX(3px)}
 
 /* filtro de cases animado */
-.case.out{animation:caseOut .22s ease-in forwards}
-@keyframes caseOut{to{opacity:0;transform:scale(.95)}}
-.case.in-anim{animation:caseIn .45s calc(var(--i,0)*60ms) cubic-bezier(.2,.8,.2,1) both}
-@keyframes caseIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.case.out{animation:caseOut 150ms var(--ease-out) forwards}
+@keyframes caseOut{to{opacity:0}}
+.case.in-anim{animation:caseIn 300ms calc(var(--i,0)*var(--stagger)) var(--ease-out) both}
+@keyframes caseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* FAQ suave */
 details p{overflow:hidden}
