@@ -28,8 +28,8 @@ export default function Home() {
         <Cases />
         <Technologies />
         <Faq />
+        <Cta />
       </main>
-      <Cta />
     </>
   );
 }
