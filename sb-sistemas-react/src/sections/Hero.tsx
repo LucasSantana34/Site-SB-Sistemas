@@ -16,7 +16,7 @@ export default function Hero() {
   const s1 = useRef<HTMLDivElement>(null);
   const s2 = useRef<HTMLDivElement>(null);
 
-  // Painel 3D, cartões em paralaxe e brilho seguindo o cursor
+  // Painel 3D e cartões em paralaxe seguindo o cursor
   useEffect(() => {
     const h = hero.current, m = mock.current, a = s1.current, b = s2.current;
     if (!h || !m || !a || !b || !pointerEffectsEnabled) return;
@@ -24,8 +24,6 @@ export default function Hero() {
       const r = h.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      h.style.setProperty('--gx', `${e.clientX - r.left}px`);
-      h.style.setProperty('--gy', `${e.clientY - r.top}px`);
       m.style.setProperty('--ry', `${-8 + x * 12}deg`);
       m.style.setProperty('--rx', `${4 - y * 10}deg`);
       a.style.setProperty('--px', `${x * -22}px`);
@@ -52,7 +50,6 @@ export default function Hero() {
   return (
     <div className="hero" id="inicio" ref={hero}>
       <div className="hero-bg" aria-hidden="true" />
-      <div className="hero-glow" aria-hidden="true" />
       <div className="wrap">
         <div className="hero-copy">
           <p className="eyebrow intro" style={delay(0)}><span className="dot" />Sistemas e softwares integrados</p>

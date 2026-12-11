@@ -318,9 +318,6 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .menu>li>a.active{color:#fff}
 .menu>li>a.active::after{transform:scaleX(1)}
 
-/* brilho que segue o mouse no hero */
-.hero-glow{position:absolute;width:520px;height:520px;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(242,107,74,.16),transparent 65%);transform:translate(calc(var(--gx,70vw) - 50%),calc(var(--gy,30%) - 50%));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0}
-.hero:hover .hero-glow{opacity:1}
 .stat{translate:var(--px,0) var(--py,0);transition:translate .5s cubic-bezier(.2,.8,.2,1)}
 
 /* detalhes vivos do painel */
@@ -396,8 +393,6 @@ summary:hover{color:var(--orange2)}
 #send.loading .spin{display:block}
 .ok{animation:fade .4s ease-out}
 
-/* CTA com brilho que segue o mouse */
-.cta-box::before{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:translate(var(--cx,0),var(--cy,0))}
 
 /* ---------- responsivo ---------- */
 @media (max-width:64em){
