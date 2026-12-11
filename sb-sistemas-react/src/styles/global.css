@@ -22,6 +22,7 @@
   --card:#FFFFFF;
   --soft:#FFF1EC;      /* fundo suave dos ícones */
   --danger:#B3261E;    /* mensagens de erro */
+  --muted-on-light:#5B6782; /* texto secundário em superfícies sempre claras (cartões brancos do hero) */
   --radius:16px;
   --shadow-sm:0 1px 2px rgba(11,23,48,.06),0 1px 3px rgba(11,23,48,.08);
   --shadow:0 10px 30px -12px rgba(11,23,48,.18);
@@ -189,7 +190,7 @@ h1 .hl{color:var(--orange)}
 .stat{position:absolute;display:flex;align-items:center;gap:12px;background:var(--on-dark);color:var(--navy);border-radius:14px;padding:12px 18px 12px 12px;box-shadow:var(--shadow-dark)}
 .stat-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--orange2)}
 .stat b{display:block;font-family:var(--font-h);font-size:var(--step-body);font-weight:800;line-height:1.2}
-.stat span{font-size:var(--step-small);color:var(--muted)}
+.stat span{font-size:var(--step-small);color:var(--muted-on-light)}
 .s1{left:-28px;bottom:6%}
 .s2{right:-18px;top:4%}
 
