@@ -86,6 +86,8 @@ h3{font-size:var(--step-lead);font-weight:700}
 .head{margin-bottom:52px}
 .head.row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 section{padding:110px 0}
+/* seções abaixo da dobra só são calculadas quando chegam perto da tela (layout inicial ~45% menor) */
+main>section,main>.cta,footer{content-visibility:auto;contain-intrinsic-size:auto 800px}
 section.tight{padding-top:0}
 section.alt{background:var(--bg-alt)}
 
