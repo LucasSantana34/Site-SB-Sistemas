@@ -37,10 +37,10 @@ Regra dos títulos: no máximo ~32 caracteres (duas linhas em qualquer largura).
 - Título: **Onde a operação trava** (21)
 - Número: **1 vez** — *é quantas vezes um dado deveria ser digitado. Hoje ele é lançado em cada setor.*
 - Frases:
-  - *A mesma informação é lançada em mais de um lugar.*
-  - *Estoque, vendas e produção usam números diferentes.*
-  - *Para saber como está a operação, alguém monta tudo à mão.*
-  - *O processo vive na cabeça de quem faz, não no sistema.*
+  - *Cada setor digita o mesmo dado.*
+  - *Cada setor tem o seu número.*
+  - *O relatório só sai montado à mão.*
+  - *O processo vive na cabeça das pessoas.*
 - Lista — *Sinais de que é hora de integrar*: Planilhas paralelas que ninguém mantém · O sistema diz uma coisa, a prateleira outra · Fechamento do mês feito à mão · Mais pedidos, mais retrabalho
 
 ## Faixa em movimento (assinatura)

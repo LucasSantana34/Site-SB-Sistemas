@@ -46,10 +46,10 @@ export const problema = {
   numero: '1 vez',
   numeroLegenda: 'é quantas vezes um dado deveria ser digitado. Hoje ele é lançado em cada setor.',
   frases: [
-    'A mesma informação é lançada em mais de um lugar.',
-    'Estoque, vendas e produção usam números diferentes.',
-    'Para saber como está a operação, alguém monta tudo à mão.',
-    'O processo vive na cabeça de quem faz, não no sistema.',
+    'Cada setor digita o mesmo dado.',
+    'Cada setor tem o seu número.',
+    'O relatório só sai montado à mão.',
+    'O processo vive na cabeça das pessoas.',
   ],
   sinaisTitulo: 'Sinais de que é hora de integrar',
   sinais: [
