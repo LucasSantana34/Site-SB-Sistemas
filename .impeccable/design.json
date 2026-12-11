@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: SB Sistemas",
+  "extensions": {
+    "colorMeta": {
+      "action-ember": { "role": "primary", "displayName": "Ember de Ação", "canonical": "#C8401A", "tonalRamp": ["#3D1407", "#5E1F0B", "#83290F", "#A83413", "#C8401A", "#E0663F", "#F09B7E", "#FAD3C5"] },
+      "brand-orange": { "role": "primary", "displayName": "Laranja da Marca", "canonical": "#F26B4A", "tonalRamp": ["#4A170A", "#73240F", "#A23516", "#D0481F", "#F26B4A", "#F68E74", "#F9B4A2", "#FDDCD3"] },
+      "navy-1-night": { "role": "secondary", "displayName": "Noite", "canonical": "#0B1730", "tonalRamp": ["#0B1730", "#14254A", "#22396B", "#3B5690", "#5E77AE", "#8FA2CA", "#C9D4EA", "#EEF1F6"] },
+      "ground-cool-paper": { "role": "neutral", "displayName": "Papel Frio", "canonical": "#EEF1F6", "tonalRamp": ["#1B2232", "#333C50", "#4E586E", "#6B768D", "#8D97AB", "#B2BAC9", "#D5DBE5", "#EEF1F6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "O nome da empresa na faixa de abertura." },
+      "headline": { "displayName": "Título de seção", "purpose": "Títulos de seção, até duas linhas." },
+      "title": { "displayName": "Frase", "purpose": "Frases de bloco, perguntas e fatos." },
+      "body": { "displayName": "Corpo", "purpose": "Texto corrido e respostas." },
+      "label": { "displayName": "Nota", "purpose": "Nomes de setor, legendas e notas." }
+    },
+    "shadows": [
+      { "name": "janela", "value": "0 30px 60px -20px rgba(11,23,48,.45)", "purpose": "Só a janela de contato, que flutua sobre a página." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.23,1,.32,1)", "purpose": "Entradas e respostas." },
+      { "name": "ease-in-out", "value": "cubic-bezier(.77,0,.175,1)", "purpose": "Movimento na tela (abertura das etapas)." },
+      { "name": "dur-press", "value": "140ms", "purpose": "Resposta ao pressionar." },
+      { "name": "dur-ui", "value": "200ms", "purpose": "Hover, troca de estado." },
+      { "name": "dur-enter", "value": "450ms", "purpose": "Entrada das partes de cada seção, em passos de 70ms." }
+    ],
+    "breakpoints": [
+      { "name": "celular", "value": "37.5em" },
+      { "name": "menu", "value": "56.25em" },
+      { "name": "tablet", "value": "64em" }
+    ]
+  },
+  "components": [
+    { "name": "Botão de ação", "kind": "button", "refersTo": "button-primary", "description": "Toda ação principal.",
+      "html": "<button class=\"ds-btn\">Fale com um especialista</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:0;border-radius:4px;background:#C8401A;color:#fff;font:600 17px/1.25 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease,transform .14s cubic-bezier(.23,1,.32,1)}.ds-btn:hover{background:#B93A15}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #F26B4A;outline-offset:3px}" },
+    { "name": "Botão claro", "kind": "button", "refersTo": "button-light", "description": "Ação sobre blocos de cor.",
+      "html": "<div style=\"background:#C8401A;padding:24px\"><button class=\"ds-btn-light\">Ver projetos</button></div>",
+      "css": ".ds-btn-light{min-height:48px;padding:12px 20px;border:0;border-radius:4px;background:#fff;color:#0B1730;font:600 17px/1.25 Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease}.ds-btn-light:hover{background:#C9D4EA}.ds-btn-light:focus-visible{outline:2px solid #fff;outline-offset:3px}" },
+    { "name": "Bloco de setor", "kind": "card", "refersTo": "tile-navy", "description": "Um setor da demonstração; o ponto laranja marca que recebeu o pedido.",
+      "html": "<div class=\"ds-setor\"><span>Estoque</span><b>Saldo 220 cx · abaixo do mínimo (250)</b></div>",
+      "css": ".ds-setor{position:relative;display:flex;flex-direction:column;gap:6px;width:320px;padding:14px 18px;border-radius:4px;background:#3B5690;color:#fff;font-family:Inter,system-ui,sans-serif}.ds-setor span{font-size:14px;font-weight:600;color:#D5DDEC}.ds-setor b{font-size:17px}.ds-setor::after{content:\"\";position:absolute;right:16px;top:19px;width:10px;height:10px;border-radius:50%;background:#F26B4A}" },
+    { "name": "Campo", "kind": "input", "refersTo": "input", "description": "Campo do formulário de contato.",
+      "html": "<label class=\"ds-field\">Nome <span>(obrigatório)</span><input placeholder=\"Seu nome\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font:600 14px Inter,system-ui,sans-serif;color:#0B1730}.ds-field span{font-weight:500;color:#45526B}.ds-field input{padding:12px 14px;border:1px solid #45526B;border-radius:4px;background:#EEF1F6;color:#0B1730;font:400 16px Inter,system-ui,sans-serif}.ds-field input:focus{outline:2px solid #C8401A;outline-offset:1px}" },
+    { "name": "Barra de navegação", "kind": "nav", "description": "Barra fixa azul-marinho.",
+      "html": "<nav class=\"ds-nav\"><b>SB Sistemas</b><a href=\"#\" aria-current=\"location\">Projetos</a><a href=\"#\">Dúvidas</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:20px;padding:12px 24px;background:#0B1730;color:#fff;font:500 17px Inter,system-ui,sans-serif}.ds-nav b{margin-right:auto;font-family:'Plus Jakarta Sans',Inter,sans-serif}.ds-nav a{color:#D5DDEC;text-decoration:none}.ds-nav a:hover,.ds-nav a[aria-current]{color:#fff}.ds-nav a[aria-current]{text-decoration:underline;text-decoration-color:#F26B4A;text-decoration-thickness:2px;text-underline-offset:8px}" }
+  ],
+  "narrative": {
+    "northStar": "O Classificador de Cartões",
+    "overview": "A página é um quadro de blocos encaixados, como o classificador de cartões perfurados que levava a mesma ficha a cada setor de uma empresa nos anos 1920. Cada bloco guarda uma coisa só, e os blocos se encaixam numa grade de 12 colunas com vãos estreitos. O ritmo vem do encaixe e das trocas de tom, não de linhas, sombras ou enfeites.",
+    "keyCharacteristics": ["Grade de 12 colunas, vão de 8 px, bordas de 12 px, um único raio de 4 px.", "Blocos preenchidos: o tom separa as superfícies.", "Rampa de azul-marinho para ordem; laranja só para ação.", "Fotos de arquivo em preto e branco; telas de sistema reais com dados que fecham.", "Movimento com propósito: uma faixa que corre, entradas em sequência, resposta ao toque."],
+    "rules": [
+      { "name": "A Regra da Ação Única", "body": "O laranja escuro aparece no botão de ação e em no máximo um título por tela.", "section": "colors" },
+      { "name": "A Regra do Tom, não da Linha", "body": "Superfícies se separam por um passo de tom, nunca por contorno ou sombra.", "section": "colors" },
+      { "name": "A Regra das Cinco Medidas", "body": "A página usa só cinco tamanhos de texto.", "section": "typography" },
+      { "name": "A Regra das Duas Linhas", "body": "Todo título cabe em duas linhas em qualquer largura.", "section": "typography" },
+      { "name": "A Regra do Plano em Repouso", "body": "Nada em repouso tem sombra; só o que está aberto por cima da página.", "section": "elevation" }
+    ],
+    "dos": ["Do separar superfícies por tom (tile-white ↔ tile-step-down ↔ rampa de azuis).", "Do usar o laranja escuro só na ação e em no máximo um título por tela.", "Do manter títulos em até duas linhas e o corpo em 17 px.", "Do usar fotos de arquivo em preto e branco, com crédito no rodapé, e telas de sistema reais com dados coerentes.", "Do marcar estados com forma e cor juntos (ponto laranja + texto), nunca só com cor."],
+    "donts": ["Don't pôr rótulo pequeno em caixa alta acima de títulos.", "Don't usar gradientes, texto em gradiente, sombras em repouso ou contornos de 1 px fora de campos e telas de sistema.", "Don't numerar seções ou itens com 01/02/03.", "Don't usar o laranja da marca (#F26B4A) como fundo de texto branco.", "Don't apresentar foto de arquivo como se fosse cliente, equipe ou produto da SB."]
+  }
+}
