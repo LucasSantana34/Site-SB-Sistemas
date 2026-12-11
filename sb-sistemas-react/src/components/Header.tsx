@@ -68,7 +68,13 @@ export default function Header() {
           <span /><span /><span />
         </button>
         <ul className={`menu${menuOpen ? ' show' : ''}`} id="mn">
-          <li className={dropOpen ? 'open' : undefined}>
+          <li
+            className={dropOpen ? 'open' : undefined}
+            onBlur={(e) => {
+              // fecha quando o foco sai do submenu (Tab para fora)
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOpen(false);
+            }}
+          >
             <button ref={dropBtn} aria-expanded={dropOpen} aria-controls="drop-solucoes" onClick={() => setDropOpen((o) => !o)}>
               Soluções <Icon name="down" size="sm" />
             </button>
