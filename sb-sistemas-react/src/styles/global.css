@@ -139,6 +139,17 @@ section.alt{background:var(--bg-alt)}
 .btn.o{border-color:var(--line);color:var(--ink);background:var(--card);margin-top:28px}
 .btn.o:hover{border-color:var(--ink)}
 
+/* ---------- quadro de blocos: primitivas ---------- */
+/* .board: grade de 12 colunas com vãos estreitos; .tile: bloco preenchido, sem contorno nem sombra */
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding-inline:var(--edge)}
+.tile{position:relative;border-radius:var(--r);padding:var(--pad);background:var(--tile);color:var(--text);min-width:0;overflow:hidden}
+.tile-navy{background:var(--n1);color:var(--on-navy)}
+.tile-accent{background:var(--accent-strong);color:#fff}
+.tile-media{padding:0;background:var(--tile-2)}
+.tile-media img{display:block;width:100%;height:100%;object-fit:cover}
+.board+.board{margin-top:var(--gap)}
+@media (max-width:37.5em){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* ---------- link para pular a navegação ---------- */
 .skip{position:absolute;left:16px;top:-100px;z-index:100;padding:12px 18px;border-radius:10px;background:var(--accent-fill);color:var(--on-dark);font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
