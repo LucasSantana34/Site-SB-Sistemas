@@ -45,7 +45,7 @@ export default function ContactDialog({ ref }: { ref: Ref<ContactDialogHandle> }
       <form onSubmit={onSubmit}>
         <div className="dlg-head">
           <p className="tag">Contato</p>
-          <h3 id="dt">Como podemos ajudar você?</h3>
+          <h2 id="dt">Como podemos ajudar você?</h2>
           <p>Preencha os campos e retornaremos o contato.</p>
         </div>
         <div className="two">
