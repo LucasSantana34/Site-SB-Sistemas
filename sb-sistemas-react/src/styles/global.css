@@ -436,7 +436,7 @@ summary:hover{color:var(--orange2)}
   .visual{padding:0}
   .panels{padding:28px}
   footer .cols{grid-template-columns:1fr}
-  .btns .btn{flex:1}
+  .btns .btn{flex:1 1 auto}
   dialog{padding:28px 22px}
 }
 @media (prefers-reduced-motion:reduce){
