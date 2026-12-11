@@ -1,6 +1,5 @@
 /* janela de contato: o único elemento que flutua, por isso o único com sombra */
-/* taste-skill-ignore: a janela flutua sobre a página, a sombra marca essa camada */
-.dialogo{width:min(560px,94vw);max-height:92svh;padding:36px;border:0;border-radius:var(--r);background:var(--tile);color:var(--text);box-shadow:0 30px 60px -20px rgba(11,23,48,.45)}
+.dialogo{width:min(560px,94vw);max-height:92svh;padding:36px;border:0;border-radius:var(--r);background:var(--tile);color:var(--text);box-shadow:0 30px 60px -20px rgba(11,23,48,.45)} /* taste-skill-ignore: a janela flutua sobre a página */
 .dialogo[open]{animation:abre var(--dur-ui) var(--ease-out)}
 .dialogo::backdrop{background:var(--scrim)}
 @keyframes abre{from{opacity:0;transform:translateY(8px)}}
