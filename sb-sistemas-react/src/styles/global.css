@@ -440,6 +440,16 @@ summary:hover{color:var(--orange2)}
   footer .cols{grid-template-columns:1fr}
   .btns .btn{flex:1 1 auto}
   dialog{padding:28px 22px}
+  /* tabela de resultados: cada linha vira um bloco empilhado */
+  .wide{overflow:visible}
+  .wide table{min-width:0}
+  .wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .wide tr{display:block;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .wide tbody tr:last-child{border-bottom:0}
+  .wide td{display:block;padding:4px 0;border:0}
+  .wide td:first-child{padding-left:0;font-size:1.05rem}
+  .wide td:first-child::before{display:none}
+  .wide td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
