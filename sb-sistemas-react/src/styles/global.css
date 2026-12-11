@@ -24,6 +24,12 @@
   --shadow-lg:0 30px 60px -20px rgba(11,23,48,.35);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-h:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  /* escala tipográfica: 5 passos (exibição, título, destaque, corpo, nota) */
+  --step-display:clamp(2.5rem,5.2vw,4rem);
+  --step-h2:clamp(1.75rem,3.2vw,2.6rem);
+  --step-lead:1.125rem;
+  --step-body:1rem;
+  --step-small:.875rem;
   /* superfícies escuras (hero, seções .dark, rodapé) */
   --on-dark:#FFFFFF;
   --on-dark-muted:#B9C4DB;
