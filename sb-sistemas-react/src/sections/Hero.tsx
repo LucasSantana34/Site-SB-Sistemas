@@ -8,14 +8,6 @@ import { pointerEffectsEnabled } from '../lib/motion';
 const TITLE = 'Integre seus sistemas';
 const TITLE_HL = 'sem parar a operação';
 
-/** Quebra o texto em palavras animadas uma a uma (via --i no CSS). */
-function words(text: string, offset: number) {
-  return text.split(' ').flatMap((w, i) => [
-    i > 0 ? ' ' : null,
-    <span key={w + i} className="w" style={{ '--i': offset + i } as CSSProperties}>{w}</span>,
-  ]);
-}
-
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Hero() {
@@ -59,8 +51,6 @@ export default function Hero() {
     };
   }, []);
 
-  const titleWords = TITLE.split(' ').length;
-
   return (
     <div className="hero" id="inicio" ref={hero}>
       <div className="hero-bg" aria-hidden="true" />
@@ -68,8 +58,8 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-copy">
           <p className="eyebrow intro" style={delay(0)}><span className="dot" />Sistemas e softwares integrados</p>
-          <h1 aria-label={`${TITLE} ${TITLE_HL}`}>
-            {words(TITLE, 0)} <span className="hl">{words(TITLE_HL, titleWords)}</span>
+          <h1>
+            {TITLE} <span className="hl">{TITLE_HL}</span>
           </h1>
           <p className="sub intro" style={delay(500)}>
             Criamos e conectamos softwares para que estoque, produção, vendas e financeiro usem a mesma informação, em tempo real e sem retrabalho.
