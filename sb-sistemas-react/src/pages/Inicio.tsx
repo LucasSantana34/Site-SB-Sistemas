@@ -1,4 +1,5 @@
 import Cabecalho from '../components/Cabecalho';
+import Rodape from '../components/Rodape';
 import Abertura from '../sections/Abertura';
 import Problema from '../sections/Problema';
 import Faixa from '../sections/Faixa';
@@ -24,6 +25,7 @@ export default function Inicio() {
         <Duvidas />
         <Chamada />
       </main>
+      <Rodape />
     </div>
   );
 }
