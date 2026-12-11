@@ -14,6 +14,7 @@ export default function App() {
   return (
     <ContactDialogProvider>
       <IconSprite />
+      <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

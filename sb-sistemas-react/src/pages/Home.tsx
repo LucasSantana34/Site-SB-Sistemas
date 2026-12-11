@@ -17,7 +17,7 @@ export default function Home() {
 
   return (
     <>
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <SegmentsStrip />
         <Challenges />
