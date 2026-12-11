@@ -14,6 +14,8 @@ export default function Header() {
   const [dropOpen, setDropOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const progress = useRef<HTMLSpanElement>(null);
+  const dropBtn = useRef<HTMLButtonElement>(null);
+  const burger = useRef<HTMLButtonElement>(null);
   const active = useScrollSpy(SPY_IDS);
 
   useScrollFrame(() => {
@@ -30,6 +32,22 @@ export default function Header() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // Esc fecha o submenu (e depois o menu móvel) e devolve o foco a quem o abriu
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (dropOpen) {
+        setDropOpen(false);
+        dropBtn.current?.focus();
+      } else if (menuOpen) {
+        setMenuOpen(false);
+        burger.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [dropOpen, menuOpen]);
+
   const closeAll = () => {
     setMenuOpen(false);
     setDropOpen(false);
@@ -40,6 +58,7 @@ export default function Header() {
       <div className="wrap bar">
         <Brand label="SB Sistemas — início" />
         <button
+          ref={burger}
           className="burger"
           aria-expanded={menuOpen}
           aria-controls="mn"
@@ -50,10 +69,10 @@ export default function Header() {
         </button>
         <ul className={`menu${menuOpen ? ' show' : ''}`} id="mn">
           <li className={dropOpen ? 'open' : undefined}>
-            <button aria-haspopup="true" aria-expanded={dropOpen} onClick={() => setDropOpen((o) => !o)}>
+            <button ref={dropBtn} aria-expanded={dropOpen} aria-controls="drop-solucoes" onClick={() => setDropOpen((o) => !o)}>
               Soluções <Icon name="down" size="sm" />
             </button>
-            <div className="drop">
+            <div className="drop" id="drop-solucoes">
               {solutionsMenu.map((group) => (
                 <div key={group.title} role="group" aria-labelledby={`grp-${group.title}`}>
                   <p className="group-title" id={`grp-${group.title}`}>{group.title}</p>
