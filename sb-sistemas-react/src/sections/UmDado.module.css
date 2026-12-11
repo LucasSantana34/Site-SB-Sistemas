@@ -1,0 +1,42 @@
+.secao{margin-top:var(--gap);padding-inline:var(--edge)}
+.figura{margin:0}
+
+/* tabuleiro 6 × 4 de quadrados; cada pedaço mostra a sua parte da mesma foto */
+.tabuleiro{
+  container-type:inline-size;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);
+}
+.pedaco,.cor{aspect-ratio:1;border-radius:var(--r);overflow:hidden;position:relative;min-width:0}
+.pedaco::before{
+  --lado:calc((100cqw - 5 * var(--gap)) / 6);
+  --passo:calc(var(--lado) + var(--gap));
+  --sobra:calc((100cqw / var(--ratio) - 4 * var(--lado) - 3 * var(--gap)) / 2);
+  content:"";position:absolute;inset:0;
+  background-image:var(--img);background-size:100cqw auto;background-repeat:no-repeat;
+  background-position:calc(var(--c) * -1 * var(--passo)) calc(var(--r) * -1 * var(--passo) - var(--sobra));
+  filter:grayscale(1);transition:transform 450ms var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){.pedaco:hover::before{transform:scale(1.08)}}
+
+.cor{margin:0;padding:clamp(14px,1.4vw,22px);display:flex;flex-direction:column;justify-content:flex-start}
+.titulo{grid-column:span 2;aspect-ratio:auto;background:var(--accent-strong);color:#fff;font-family:var(--font-h);font-size:var(--t-head);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:none}
+.fato{font-family:var(--font-h);font-size:var(--t-statement);font-weight:700;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;color:var(--on-navy)}
+.fato[data-tom="0"]{background:var(--n1)}
+.fato[data-tom="1"]{background:var(--n3)}
+.fato[data-tom="2"]{background:var(--n5);color:var(--n1)}
+.acao{background:var(--n2);justify-content:flex-end}
+.acao a{width:100%}
+
+.legenda{margin:var(--gap) 0 0;padding:14px 4px 0;font-size:var(--t-small);color:var(--text-muted)}
+
+.celular{display:none}
+@media (max-width:37.5em){
+  .tabuleiro{display:none}
+  .celular{display:grid;gap:var(--gap)}
+  .celular img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);filter:grayscale(1)}
+  .blocos{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .blocos .titulo{grid-column:1/-1;font-size:var(--t-statement)}
+  .blocos .cor{aspect-ratio:auto;min-height:140px}
+  .blocos .fato[data-tom="2"],.blocos .acao{grid-column:span 1}
+  .blocos .acao{grid-column:1/-1;min-height:0}
+}
