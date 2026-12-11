@@ -20,7 +20,8 @@ O site é **tecnicamente sólido e visualmente genérico**. A base React está l
 
 | Leitura | Resultado |
 | --- | --- |
-| Impeccable — saúde técnica | **13/20 · Aceitável** (trabalho significativo necessário) |
+| Impeccable — saúde técnica | **11/20 · Aceitável** (revisada após os [testes complementares](testes-complementares.md); era 13/20) |
+| Lighthouse móvel (4G) / desktop | Performance **75** / 97 · Acessibilidade 95 · Boas práticas 100 · SEO 91 |
 | tasteskill — inspetor | **17 FAIL, 5 WARN** · nota geral **5,4/10** (com tetos aplicados) |
 | tasteskill — lint do código | **49 FAIL, 28 WARN** |
 | Detector Impeccable | 3 achados (texto em gradiente, faixa lateral de destaque, fundo de grade) |
@@ -28,7 +29,7 @@ O site é **tecnicamente sólido e visualmente genérico**. A base React está l
 
 **Os cinco problemas mais importantes:**
 
-1. **Bug no celular:** o botão principal do hero corta o próprio texto em 390 px ("~~Fal~~e com um especialista"). É a ação mais importante da página. → P0.
+1. **Bug no celular:** o botão principal do hero corta o próprio texto em 390 px ("~~Fal~~e com um especialista"), e em telas de até ~400 px a coluna inteira do hero (título, texto e botões) é cortada à direita. É a primeira tela da página. → P0.
 2. **Contraste do botão laranja:** texto branco sobre `#F26B4A` tem **3,01:1**; o mínimo WCAG AA para esse tamanho é 4,5:1. Afeta todos os botões de ação. → P1.
 3. **Nada é da SB Sistemas.** Zero imagens reais; o "painel" do hero é feito de barras cinzas; os cases são marcados no código como "conteúdo de exemplo"; endereço e telefone são placeholders. Trocando o nome no logo, a página serve para qualquer software house. → bloqueia qualquer nota de design acima de 6,5.
 4. **Vocabulário de template:** 9 rótulos ("eyebrows") acima dos títulos, 23 rótulos minúsculos em caixa alta espaçada, 3 grades idênticas de cartões com ícone, gradientes, sombras em repouso e 28 caixas com contorno de 1px.
@@ -43,11 +44,11 @@ O site é **tecnicamente sólido e visualmente genérico**. A base React está l
 | # | Dimensão | Nota | Achado principal |
 |---|---|---|---|
 | 1 | Acessibilidade | **2** | Botões laranja com contraste 3,01:1; hierarquia de títulos pula níveis (`h4` antes do `h1`); alvos de toque de 33–35 px |
-| 2 | Performance | **3** | Leve no geral (JS 92 kB gzip); custo evitável em `filter: blur` animado por palavra, `backdrop-filter` fixo e variáveis CSS escritas no elemento-pai a cada movimento do mouse |
+| 2 | Performance | **2** | Leve em bytes (173 KiB), mas no Lighthouse móvel em 4G: Performance 75, **bloqueio de 1.280 ms**, fonte do Google bloqueando ~910 ms ([testes](testes-complementares.md#4-lighthouse-rede-4g-simulada)) |
 | 3 | Tema | **3** | Tokens e modo escuro existem e funcionam; 129 cores fixas fora do `:root`, concentradas nas seções escuras |
-| 4 | Responsivo | **2** | Botões do hero cortados em 390 px; tabela de resultados rola de lado e parece cortada; alvos pequenos no rodapé e filtros |
+| 4 | Responsivo | **1** | Hero cortado em todos os celulares ≤ 400 px e a 320 px; cabeçalho cortado com fonte a 200%; tabela rolando de lado; hover que gruda no toque ([testes](testes-complementares.md#5-dispositivos-emulação-do-devtools)) |
 | 5 | Integridade da implementação | **3** | Código coeso e bem componentizado; CSS de "camada de animação" colado no fim do arquivo redefine regras anteriores; detector aponta 3 padrões de template |
-| **Total** | | **13/20** | **Aceitável — trabalho significativo necessário** |
+| **Total** | | **11/20** | **Aceitável — trabalho significativo necessário** (era 13/20 antes dos testes complementares) |
 
 ### 2.2 Veredito de integridade
 
@@ -59,12 +60,12 @@ Contagem: **P0: 1 · P1: 5 · P2: 7 · P3: 3**
 
 #### P0 — bloqueante
 
-**[P0] Texto do botão principal cortado no celular**
-- **Local:** `src/styles/global.css:439` (`.btns .btn{flex:1}`) + `.btn` com `white-space:nowrap; overflow:hidden` (`global.css:52`)
-- **Categoria:** Responsivo
-- **Evidência:** em 390 px, `.btn.p.lg` tem `scrollWidth 221` × `clientWidth 169`; `.btn.g.lg` 182 × 169. Captura: [mobile-hero-buttons.png](capturas/mobile-hero-buttons.png).
-- **Impacto:** a chamada principal da página aparece como "e com um especialista". Em celulares estreitos, a ação mais importante fica ilegível.
-- **Correção:** `flex:1 1 auto` (base pelo conteúdo, não 0), permitindo a quebra natural do `flex-wrap`; ou empilhar os dois botões abaixo de 480 px.
+**[P0] Hero cortado no celular (texto e botões)** — *escopo ampliado pelos [testes complementares](testes-complementares.md#1-resumo)*
+- **Local:** `src/styles/global.css:102` (`.hero .wrap` com `grid-template-columns` em `fr`, que vira `1fr` no celular) + `global.css:439` (`.btns .btn{flex:1}`) + `.btn` com `white-space:nowrap; overflow:hidden` (`global.css:52`)
+- **Categoria:** Responsivo · **WCAG 1.4.10** (Reflow)
+- **Evidência:** em 390 px, `.btn.p.lg` tem `scrollWidth 221` × `clientWidth 169`; `.btn.g.lg` 182 × 169 ([mobile-hero-buttons.png](capturas/mobile-hero-buttons.png)). Em telas de até ~400 px (iPhone SE, Galaxy S8/S9+, 320 px), a **coluna inteira** do hero tem 354 px numa tela de 336 px e título, parágrafo e botões são cortados à direita ([dev-sheet.png](capturas/testes/dev-sheet.png)). Botões cortados em 6 de 6 celulares emulados.
+- **Impacto:** a chamada principal aparece como "e com um especialista" e o título como "sem par…". A primeira tela fica quebrada exatamente onde o visitante chega.
+- **Correção (validada no navegador):** `grid-template-columns: minmax(0,1fr)` na grade do hero **e** `.btns .btn{flex:1 1 auto}`. Só uma das duas não basta.
 - **Comando sugerido:** `$impeccable adapt`
 
 #### P1 — maior (violação WCAG AA ou dificuldade significativa)
@@ -335,6 +336,8 @@ Ordem: o que quebra primeiro, depois o que trava a nota, depois acabamento. A co
 | 18 | Material real: cases, fotos, números, contato | — (trava design ≤ 6,5 e conteúdo ≤ 6) | taste | 0 |
 | 19 | Uma interação feita do assunto ("live thing") | — (trava criatividade ≤ 7,5) | taste | 4 |
 
+Os itens **#20 a #32** (Esc nos menus, contraste das etapas, cabeçalho com fonte a 200%, `<nav>` e link de pular, "+" do FAQ, anúncio do filtro, formulário, alto contraste, letreiro, fontes, `content-visibility`, `robots.txt` e ajustes menores) vieram dos testes complementares e estão em [testes-complementares.md §7](testes-complementares.md#7-novos-itens-para-o-plano).
+
 ---
 
 ## 6. Método e reprodutibilidade
@@ -343,7 +346,7 @@ Ordem: o que quebra primeiro, depois o que trava a nota, depois acabamento. A co
 - **Navegador:** Microsoft Edge (Chromium) sem interface, via `playwright-core`.
 - **Larguras:** 1440 × 900, 768 × 1024, 390 × 844 (com toque emulado para as medições de alvo).
 - **Ferramentas:** `impeccable detect` (v4.8.0), `tasteskill lint.mjs` e `inspect.mjs`, script próprio de contraste/alvos/títulos (ratio WCAG 2.x calculado sobre a cor efetiva do fundo opaco mais próximo).
-- **Não testado:** dispositivo físico (iOS Safari/Android Chrome), leitor de tela real (NVDA/VoiceOver), zoom de texto a 200%, Lighthouse/Core Web Vitals em rede limitada.
+- **Testes complementares:** leitor de tela (pela árvore de acessibilidade + axe-core), teclado, zoom 200%, reflow 320 px, espaçamento de texto, Lighthouse em 4G, 9 dispositivos emulados, alto contraste e movimento reduzido estão em [testes-complementares.md](testes-complementares.md). Ainda não testado: celular físico e leitor de tela real (NVDA/VoiceOver).
 - **Capturas:** [capturas/](capturas/) — `desktop-*`, `tablet-*`, `mobile-*` (inspetor, modo escuro), `light-sheet.png` (página inteira no modo claro), `mobile-hero-buttons.png`, `dialog-light.png`, `dropdown.png`.
 
 Para repetir a inspeção depois das mudanças:
