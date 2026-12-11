@@ -17,7 +17,8 @@ npm run typecheck  # apenas checagem de tipos
 ```
 src/
   main.tsx                 ponto de entrada
-  App.tsx                  composição da página
+  App.tsx                  layout comum + rotas (react-router)
+  pages/                   uma página por rota (Home = "/")
   data/content.ts          todos os textos e listas (edite o conteúdo aqui)
   styles/global.css        estilos do site original
   components/              Header, Footer, Icon, ContactDialog, ToTop…
