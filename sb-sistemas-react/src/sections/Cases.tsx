@@ -17,11 +17,13 @@ export default function Cases() {
   const [phase, setPhase] = useState<'idle' | 'out' | 'in'>('idle');
   const [round, setRound] = useState(0); // remonta os cartões para reiniciar a animação de entrada
   const timer = useRef<number>(undefined);
+  const [touched, setTouched] = useState(false); // só anuncia depois da primeira escolha
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const applyFilter = (f: Filter) => {
     setPressed(f);
+    setTouched(true);
     clearTimeout(timer.current);
     if (prefersReducedMotion) {
       setShown(f);
@@ -36,6 +38,10 @@ export default function Cases() {
   };
 
   const visible = cases.filter((c) => shown === 'todos' || c.segment === shown);
+  const count = cases.filter((c) => pressed === 'todos' || c.segment === pressed).length;
+  const announcement = !touched
+    ? ''
+    : `${count} ${count === 1 ? 'projeto' : 'projetos'}${pressed === 'todos' ? '' : ` de ${pressed}`}`;
 
   return (
     <section id="cases" className="alt">
@@ -54,6 +60,7 @@ export default function Cases() {
             ))}
           </div>
         </div>
+        <p className="sr-only" role="status">{announcement}</p>
         <div className="cases">
           {visible.map((c, i) => (
             <article
