@@ -1,37 +1,12 @@
-import { useRef, type MouseEvent } from 'react';
 import { faq } from '../data/content';
 import { useOpenContact } from '../context/ContactDialogContext';
-import { prefersReducedMotion } from '../lib/motion';
 
-/** Pergunta com abertura e fechamento suaves (Web Animations API). */
+/** Pergunta; a abertura suave é feita só em CSS (::details-content). */
 function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: boolean }) {
-  const details = useRef<HTMLDetailsElement>(null);
-  const answer = useRef<HTMLParagraphElement>(null);
-
-  const onToggle = (e: MouseEvent) => {
-    const d = details.current, c = answer.current;
-    if (!d || !c || prefersReducedMotion || !c.animate) return;
-    e.preventDefault();
-    if (d.open) {
-      const h = c.offsetHeight;
-      c.animate(
-        [{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0, marginBottom: '0px' }],
-        { duration: 260, easing: 'ease-in' },
-      ).onfinish = () => { d.open = false; };
-    } else {
-      d.open = true;
-      const h = c.offsetHeight;
-      c.animate(
-        [{ height: '0px', opacity: 0, marginBottom: '0px' }, { height: `${h}px`, opacity: 1 }],
-        { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' },
-      );
-    }
-  };
-
   return (
-    <details ref={details} open={defaultOpen}>
-      <summary onClick={onToggle}>{q}</summary>
-      <p ref={answer}>{a}</p>
+    <details open={defaultOpen}>
+      <summary>{q}</summary>
+      <p>{a}</p>
     </details>
   );
 }

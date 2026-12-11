@@ -353,8 +353,10 @@ input[aria-invalid],textarea[aria-invalid]{border-color:var(--danger)}
 .case.in-anim{animation:caseIn 300ms calc(var(--i,0)*var(--stagger)) var(--ease-out) both}
 @keyframes caseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* FAQ suave */
-details p{overflow:hidden}
+/* FAQ: abre e fecha com transição de altura em CSS; sem suporte, abre na hora */
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height var(--dur-ui) var(--ease-out),content-visibility var(--dur-ui) allow-discrete}
+details[open]::details-content{height:auto}
 summary{transition:color .2s}
 summary:hover{color:var(--orange2)}
 
