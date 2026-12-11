@@ -27,7 +27,7 @@
 .acao{background:var(--n2);justify-content:flex-end}
 .acao a{width:100%}
 
-.legenda{margin:var(--gap) 0 0;padding:14px 4px 0;font-size:var(--t-small);color:var(--text-muted)}
+.legenda{margin:var(--gap) 0 0;padding:14px 12px 0;font-size:var(--t-small);color:var(--text-muted)}
 
 .celular{display:none}
 /* abaixo de 64em os quadrados ficam pequenos demais para o texto: foto inteira e blocos abaixo */
