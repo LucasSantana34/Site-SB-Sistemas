@@ -110,18 +110,22 @@ Top three problems (most visible first):
 - P3 · Avaliar empilhar as telas dos projetos no celular.
 - Teste manual com NVDA + Edge e VoiceOver no iPhone; teste em aparelhos físicos.
 
-## 7. Imagens usadas (todas em domínio público)
+## 7. Imagens usadas (domínio público ou CC0)
 
 | Foto | Fonte |
 | --- | --- |
 | Perfurador Hollerith, c. 1940 · Arquivo Nacional dos EUA | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Card_puncher_-_NARA_-_513295.jpg) |
 | Classificador de cartões · Harris & Ewing, Biblioteca do Congresso | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Card_sorter_for_tabulating_machine_LCCN2016877177.jpg) |
 | Cartão perfurado Hollerith, 1895 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hollerith_Punched_Card.jpg) |
-| Tabulating Machine Co. · Harris & Ewing, Biblioteca do Congresso | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TABULATING_MACHINE_CO._LCCN2016861630.jpg) |
-| Sala de expedição, 1918 · Arquivo Nacional dos EUA | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Knitted_Goods_-_Shipping_Room_-_NARA_-_31489331.jpg) |
-| Sala de embalagem e expedição, 1918 · Arquivo Nacional dos EUA | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Cloth_-_Miscellaneous_-_PACKING_AND_SHIPPING_ROOM_-_NARA_-_31487838.jpg) |
+| Escritório com monitores · Startup Stock Photos (CC0) | [StockSnap](https://stocksnap.io/photo/coding-programming-SCC00WCQ3I) |
+| Armazém com empilhadeira, 2021 · Departamento de Agricultura dos EUA | [Flickr](https://www.flickr.com/photos/usdagov/51722991674/) |
+| Esteiras de um centro de distribuição · rawpixel (CC0) | [rawpixel](https://www.rawpixel.com/image/5924919/photo-image-public-domain-free-box) |
+| Painel de indicadores · Serpstat (CC0) | [StockSnap](https://stocksnap.io/photo/seo-computer-959IURDRGJ) |
+| Código na tela · Luca Bravo (CC0) | [StockSnap](https://stocksnap.io/photo/computer-keyboard-A28WZDTYEY) |
 
-Todas foram recortadas (bordas e carimbos de arquivo), convertidas para tons de cinza e WebP em 640, 1000 e tamanho original.
+Em 17/12/2026 as cinco últimas entraram no site: três substituíram o escritório de tabulação e as salas de expedição e embalagem de 1918, e duas ocuparam as etapas Planejamento e Desenvolvimento, que repetiam o cartão e o perfurador da abertura; as capturas e medições deste documento são anteriores à troca.
+
+As históricas foram recortadas (bordas e carimbos de arquivo). Todas foram convertidas para tons de cinza e WebP em 640 px e tamanho original, com 1000 px nas históricas.
 
 ## 8. Como repetir as verificações
 
