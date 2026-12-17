@@ -10,6 +10,7 @@ import cartao from '../assets/fotos/cartao-perfurado-1895.webp';
 import escritorio from '../assets/fotos/escritorio-com-monitores.webp';
 import armazem from '../assets/fotos/armazem-com-empilhadeira.webp';
 import esteira from '../assets/fotos/esteira-de-caixas.webp';
+import painel from '../assets/fotos/painel-de-indicadores.webp';
 import perfuradora640 from '../assets/fotos/perfuradora-hollerith-640.webp';
 import perfuradora1000 from '../assets/fotos/perfuradora-hollerith-1000.webp';
 import classificador640 from '../assets/fotos/classificador-de-cartoes-640.webp';
@@ -19,6 +20,7 @@ import cartao1000 from '../assets/fotos/cartao-perfurado-1895-1000.webp';
 import escritorio640 from '../assets/fotos/escritorio-com-monitores-640.webp';
 import armazem640 from '../assets/fotos/armazem-com-empilhadeira-640.webp';
 import esteira640 from '../assets/fotos/esteira-de-caixas-640.webp';
+import painel640 from '../assets/fotos/painel-de-indicadores-640.webp';
 
 export type Foto = { src: string; srcSet: string; width: number; height: number; alt: string; credito: string; fonte: string };
 
@@ -61,5 +63,11 @@ export const fotos = {
     alt: 'Caixas etiquetadas seguem em esteiras automatizadas de um centro de distribuição',
     credito: 'Esteiras de um centro de distribuição · rawpixel, CC0',
     fonte: 'https://www.rawpixel.com/image/5924919/photo-image-public-domain-free-box',
+  },
+  painel: {
+    src: painel, srcSet: set([[painel640, 640], [painel, 960]]), width: 960, height: 640,
+    alt: 'Painel de um sistema atual com indicadores e gráfico, num monitor de escritório',
+    credito: 'Painel de indicadores · Serpstat, StockSnap, CC0',
+    fonte: 'https://stocksnap.io/photo/seo-computer-959IURDRGJ',
   },
 } satisfies Record<string, Foto>;
