@@ -11,6 +11,7 @@ import escritorio from '../assets/fotos/escritorio-com-monitores.webp';
 import armazem from '../assets/fotos/armazem-com-empilhadeira.webp';
 import esteira from '../assets/fotos/esteira-de-caixas.webp';
 import painel from '../assets/fotos/painel-de-indicadores.webp';
+import codigo from '../assets/fotos/codigo-na-tela.webp';
 import perfuradora640 from '../assets/fotos/perfuradora-hollerith-640.webp';
 import perfuradora1000 from '../assets/fotos/perfuradora-hollerith-1000.webp';
 import classificador640 from '../assets/fotos/classificador-de-cartoes-640.webp';
@@ -21,6 +22,7 @@ import escritorio640 from '../assets/fotos/escritorio-com-monitores-640.webp';
 import armazem640 from '../assets/fotos/armazem-com-empilhadeira-640.webp';
 import esteira640 from '../assets/fotos/esteira-de-caixas-640.webp';
 import painel640 from '../assets/fotos/painel-de-indicadores-640.webp';
+import codigo640 from '../assets/fotos/codigo-na-tela-640.webp';
 
 export type Foto = { src: string; srcSet: string; width: number; height: number; alt: string; credito: string; fonte: string };
 
@@ -69,5 +71,11 @@ export const fotos = {
     alt: 'Painel de um sistema atual com indicadores e gráfico, num monitor de escritório',
     credito: 'Painel de indicadores · Serpstat, StockSnap, CC0',
     fonte: 'https://stocksnap.io/photo/seo-computer-959IURDRGJ',
+  },
+  codigo: {
+    src: codigo, srcSet: set([[codigo640, 640], [codigo, 960]]), width: 960, height: 640,
+    alt: 'Código de um sistema na tela de um notebook',
+    credito: 'Código na tela · Luca Bravo, StockSnap, CC0',
+    fonte: 'https://stocksnap.io/photo/computer-keyboard-A28WZDTYEY',
   },
 } satisfies Record<string, Foto>;
