@@ -26,7 +26,7 @@ src/
   components/              Cabecalho, Rodape, Marca, ContactDialog, Icon, ui/Fragmentos (telas de sistema)
   data/pagina.ts           textos da página (edite o conteúdo aqui)
   data/projetos.ts         projetos de exemplo e as telas de cada um
-  data/fotos.ts            fotos de arquivo, srcset e créditos
+  data/fotos.ts            fotos de uso livre, srcset e créditos
   styles/global.css        só fontes, tokens, base e utilitários
   hooks/                   destaque da seção visível, entrada ao rolar
   lib/                     preferências de movimento, carregamento sob demanda de páginas

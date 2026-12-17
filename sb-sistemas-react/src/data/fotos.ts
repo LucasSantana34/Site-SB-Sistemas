@@ -1,8 +1,8 @@
 /*
- * Fotografias de arquivo (domínio público) que mostram o mundo do assunto:
- * como empresas faziam "um dado valer em todos os setores" antes do software.
+ * Fotografias de uso livre (domínio público ou CC0) que mostram o mundo do assunto:
+ * os primeiros computadores, de cartão perfurado, e os escritórios e armazéns de hoje.
  * Nenhuma delas mostra a SB Sistemas, seus clientes ou sua equipe.
- * Recortadas, em tons de cinza e convertidas para WebP; créditos exibidos no rodapé.
+ * Em tons de cinza e convertidas para WebP; créditos exibidos no rodapé.
  */
 import perfuradora from '../assets/fotos/perfuradora-hollerith.webp';
 import classificador from '../assets/fotos/classificador-de-cartoes.webp';
@@ -26,7 +26,7 @@ import codigo640 from '../assets/fotos/codigo-na-tela-640.webp';
 
 export type Foto = { src: string; srcSet: string; width: number; height: number; alt: string; credito: string; fonte: string };
 
-/** Monta o srcset com as versões menores geradas (640 e 1000 px) e a original. */
+/** Monta o srcset com as versões menores geradas (640 e, nas fotos maiores, 1000 px) e a original. */
 const set = (versoes: [string, number][]) => versoes.map(([u, w]) => `${u} ${w}w`).join(', ');
 
 export const fotos = {
