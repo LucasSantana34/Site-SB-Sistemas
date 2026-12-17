@@ -7,7 +7,7 @@
 import perfuradora from '../assets/fotos/perfuradora-hollerith.webp';
 import classificador from '../assets/fotos/classificador-de-cartoes.webp';
 import cartao from '../assets/fotos/cartao-perfurado-1895.webp';
-import escritorio from '../assets/fotos/escritorio-de-tabulacao.webp';
+import escritorio from '../assets/fotos/escritorio-com-monitores.webp';
 import armazem from '../assets/fotos/armazem-com-empilhadeira.webp';
 import esteira from '../assets/fotos/esteira-de-caixas.webp';
 import perfuradora640 from '../assets/fotos/perfuradora-hollerith-640.webp';
@@ -16,8 +16,7 @@ import classificador640 from '../assets/fotos/classificador-de-cartoes-640.webp'
 import classificador1000 from '../assets/fotos/classificador-de-cartoes-1000.webp';
 import cartao640 from '../assets/fotos/cartao-perfurado-1895-640.webp';
 import cartao1000 from '../assets/fotos/cartao-perfurado-1895-1000.webp';
-import escritorio640 from '../assets/fotos/escritorio-de-tabulacao-640.webp';
-import escritorio1000 from '../assets/fotos/escritorio-de-tabulacao-1000.webp';
+import escritorio640 from '../assets/fotos/escritorio-com-monitores-640.webp';
 import armazem640 from '../assets/fotos/armazem-com-empilhadeira-640.webp';
 import esteira640 from '../assets/fotos/esteira-de-caixas-640.webp';
 
@@ -46,10 +45,10 @@ export const fotos = {
     fonte: 'https://commons.wikimedia.org/wiki/File:Hollerith_Punched_Card.jpg',
   },
   escritorio: {
-    src: escritorio, srcSet: set([[escritorio640, 640], [escritorio1000, 1000], [escritorio, 1600]]), width: 1600, height: 1267,
-    alt: 'Escritório com máquinas de tabulação operadas por três funcionárias',
-    credito: 'Tabulating Machine Co. · Harris & Ewing, Biblioteca do Congresso dos EUA, domínio público',
-    fonte: 'https://commons.wikimedia.org/wiki/File:TABULATING_MACHINE_CO._LCCN2016861630.jpg',
+    src: escritorio, srcSet: set([[escritorio640, 640], [escritorio, 960]]), width: 960, height: 686,
+    alt: 'Pessoa analisa um sistema em dois monitores, na mesa de um escritório atual',
+    credito: 'Escritório com monitores · Startup Stock Photos, StockSnap, CC0',
+    fonte: 'https://stocksnap.io/photo/coding-programming-SCC00WCQ3I',
   },
   armazem: {
     src: armazem, srcSet: set([[armazem640, 640], [armazem, 1024]]), width: 1024, height: 683,
