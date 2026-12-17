@@ -3,7 +3,7 @@ import { processo } from '../data/pagina';
 import { fotos, type Foto } from '../data/fotos';
 import styles from './Processo.module.css';
 
-const FOTOS: Foto[] = [fotos.escritorio, fotos.cartao, fotos.perfuradora, fotos.embalagem];
+const FOTOS: Foto[] = [fotos.escritorio, fotos.cartao, fotos.perfuradora, fotos.esteira];
 
 /**
  * Acordeão horizontal: a ordem das etapas é dada pela cor, do azul mais escuro ao mais claro.

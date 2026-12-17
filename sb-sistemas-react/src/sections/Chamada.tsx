@@ -6,7 +6,7 @@ import styles from './Chamada.module.css';
 /** Fechamento: o bloco de ação ao centro, entre uma foto e um campo de cor que saem pelas bordas. */
 export default function Chamada() {
   const openContact = useOpenContact();
-  const f = fotos.embalagem;
+  const f = fotos.esteira;
   return (
     <section className={`board ${styles.linha}`} aria-labelledby="titulo-chamada">
       <div className={`tile tile-media reveal ${styles.lado} ${styles.esq}`}>

@@ -9,7 +9,7 @@ import classificador from '../assets/fotos/classificador-de-cartoes.webp';
 import cartao from '../assets/fotos/cartao-perfurado-1895.webp';
 import escritorio from '../assets/fotos/escritorio-de-tabulacao.webp';
 import armazem from '../assets/fotos/armazem-com-empilhadeira.webp';
-import embalagem from '../assets/fotos/expedicao-embalagem-1918.webp';
+import esteira from '../assets/fotos/esteira-de-caixas.webp';
 import perfuradora640 from '../assets/fotos/perfuradora-hollerith-640.webp';
 import perfuradora1000 from '../assets/fotos/perfuradora-hollerith-1000.webp';
 import classificador640 from '../assets/fotos/classificador-de-cartoes-640.webp';
@@ -19,7 +19,7 @@ import cartao1000 from '../assets/fotos/cartao-perfurado-1895-1000.webp';
 import escritorio640 from '../assets/fotos/escritorio-de-tabulacao-640.webp';
 import escritorio1000 from '../assets/fotos/escritorio-de-tabulacao-1000.webp';
 import armazem640 from '../assets/fotos/armazem-com-empilhadeira-640.webp';
-import embalagem640 from '../assets/fotos/expedicao-embalagem-1918-640.webp';
+import esteira640 from '../assets/fotos/esteira-de-caixas-640.webp';
 
 export type Foto = { src: string; srcSet: string; width: number; height: number; alt: string; credito: string; fonte: string };
 
@@ -57,10 +57,10 @@ export const fotos = {
     credito: 'Armazém com empilhadeira, 2021 · Departamento de Agricultura dos EUA, domínio público',
     fonte: 'https://www.flickr.com/photos/usdagov/51722991674/',
   },
-  embalagem: {
-    src: embalagem, srcSet: set([[embalagem640, 640], [embalagem, 902]]), width: 902, height: 602,
-    alt: 'Sala de embalagem de 1918 com rolos de tecido amarrados prontos para envio',
-    credito: 'Sala de embalagem e expedição, 1918 · autor desconhecido, Arquivo Nacional dos EUA, domínio público',
-    fonte: 'https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Cloth_-_Miscellaneous_-_PACKING_AND_SHIPPING_ROOM_-_NARA_-_31487838.jpg',
+  esteira: {
+    src: esteira, srcSet: set([[esteira640, 640], [esteira, 1024]]), width: 1024, height: 768,
+    alt: 'Caixas etiquetadas seguem em esteiras automatizadas de um centro de distribuição',
+    credito: 'Esteiras de um centro de distribuição · rawpixel, CC0',
+    fonte: 'https://www.rawpixel.com/image/5924919/photo-image-public-domain-free-box',
   },
 } satisfies Record<string, Foto>;
