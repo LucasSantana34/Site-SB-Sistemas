@@ -85,5 +85,5 @@ Regra dos títulos: no máximo ~32 caracteres (duas linhas em qualquer largura).
 
 - Marca construída em blocos
 - Links das seções; contato **[EXEMPLO]**: endereço, telefone e e-mail
-- Créditos das fotografias de arquivo
+- Créditos das fotografias
 - © ano SB Sistemas · **Voltar ao topo**

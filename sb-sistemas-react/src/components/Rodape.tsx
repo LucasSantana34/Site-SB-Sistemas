@@ -38,7 +38,7 @@ export default function Rodape() {
       </div>
 
       <div className={styles.creditos}>
-        <p className={styles.grupo}>Fotografias de arquivo, em domínio público</p>
+        <p className={styles.grupo}>Fotografias em domínio público ou CC0</p>
         <ul>
           {Object.values(fotos).map((f) => (
             <li key={f.fonte}><a href={f.fonte} rel="noopener" target="_blank">{f.credito}</a></li>
