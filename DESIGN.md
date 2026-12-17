@@ -100,7 +100,7 @@ components:
 
 A página é um quadro de blocos encaixados, como o classificador de cartões perfurados que levava a mesma ficha a cada setor de uma empresa nos anos 1920. Cada bloco guarda uma coisa só (o nome, uma frase, um número, uma foto, uma tela de sistema), e os blocos se encaixam numa grade de 12 colunas com vãos estreitos. O ritmo vem do encaixe e das trocas de tom, não de linhas, sombras ou enfeites.
 
-A paleta é azul-marinho com o laranja da marca. A rampa de cinco azuis, do escuro ao claro, dá ordem às coisas (setores, etapas). O laranja aparece raramente: na ação, no ponto do logo e num título por vez. As imagens são fotografias de arquivo em preto e branco do mundo do assunto (perfuradores, classificadores, salas de expedição), sempre em blocos inteiros, nunca como fundo decorativo. As telas de sistema são fragmentos reais em HTML, não ilustrações.
+A paleta é azul-marinho com o laranja da marca. A rampa de cinco azuis, do escuro ao claro, dá ordem às coisas (setores, etapas). O laranja aparece raramente: na ação, no ponto do logo e num título por vez. As imagens são fotografias em preto e branco do mundo do assunto (os primeiros computadores de cartão perfurado e os escritórios e armazéns de hoje), sempre em blocos inteiros, nunca como fundo decorativo. As telas de sistema são fragmentos reais em HTML, não ilustrações.
 
 Recusas confirmadas pela auditoria: rótulos acima de títulos, gradientes, texto em gradiente, sombras em repouso, contornos de 1 px, numeração 01/02/03, grades de cartões com ícone, vidro e painéis falsos de barras cinzas.
 
@@ -108,7 +108,7 @@ Recusas confirmadas pela auditoria: rótulos acima de títulos, gradientes, text
 - Grade de 12 colunas, vão de 8 px, bordas de 12 px, um único raio de 4 px.
 - Blocos preenchidos: o tom separa as superfícies.
 - Rampa de azul-marinho para ordem; laranja só para ação.
-- Fotos de arquivo em preto e branco; telas de sistema reais com dados que fecham.
+- Fotos de acervo livre em preto e branco; telas de sistema reais com dados que fecham.
 - Movimento com propósito: uma faixa que corre, entradas em sequência, resposta ao toque.
 
 ## Colors
@@ -201,7 +201,7 @@ Fragmentos reais de interface em HTML (tabela, alerta, barras, linha do tempo, b
 - **Do** separar superfícies por tom (tile-white ↔ tile-step-down ↔ rampa de azuis).
 - **Do** usar o laranja escuro só na ação e em no máximo um título por tela.
 - **Do** manter títulos em até duas linhas e o corpo em 17 px.
-- **Do** usar fotos de arquivo em preto e branco, com crédito no rodapé, e telas de sistema reais com dados coerentes.
+- **Do** usar fotos de acervo livre em preto e branco, com crédito no rodapé, e telas de sistema reais com dados coerentes.
 - **Do** marcar estados com forma e cor juntos (ponto laranja + texto), nunca só com cor.
 
 ### Don't:
@@ -209,4 +209,4 @@ Fragmentos reais de interface em HTML (tabela, alerta, barras, linha do tempo, b
 - **Don't** usar gradientes, texto em gradiente, sombras em repouso ou contornos de 1 px fora de campos e telas de sistema.
 - **Don't** numerar seções ou itens com 01/02/03.
 - **Don't** usar o laranja da marca (#F26B4A) como fundo de texto branco.
-- **Don't** apresentar foto de arquivo como se fosse cliente, equipe ou produto da SB.
+- **Don't** apresentar foto de acervo como se fosse cliente, equipe ou produto da SB.

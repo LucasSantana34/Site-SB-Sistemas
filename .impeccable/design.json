@@ -52,7 +52,7 @@
   "narrative": {
     "northStar": "O Classificador de Cartões",
     "overview": "A página é um quadro de blocos encaixados, como o classificador de cartões perfurados que levava a mesma ficha a cada setor de uma empresa nos anos 1920. Cada bloco guarda uma coisa só, e os blocos se encaixam numa grade de 12 colunas com vãos estreitos. O ritmo vem do encaixe e das trocas de tom, não de linhas, sombras ou enfeites.",
-    "keyCharacteristics": ["Grade de 12 colunas, vão de 8 px, bordas de 12 px, um único raio de 4 px.", "Blocos preenchidos: o tom separa as superfícies.", "Rampa de azul-marinho para ordem; laranja só para ação.", "Fotos de arquivo em preto e branco; telas de sistema reais com dados que fecham.", "Movimento com propósito: uma faixa que corre, entradas em sequência, resposta ao toque."],
+    "keyCharacteristics": ["Grade de 12 colunas, vão de 8 px, bordas de 12 px, um único raio de 4 px.", "Blocos preenchidos: o tom separa as superfícies.", "Rampa de azul-marinho para ordem; laranja só para ação.", "Fotos de acervo livre em preto e branco; telas de sistema reais com dados que fecham.", "Movimento com propósito: uma faixa que corre, entradas em sequência, resposta ao toque."],
     "rules": [
       { "name": "A Regra da Ação Única", "body": "O laranja escuro aparece no botão de ação e em no máximo um título por tela.", "section": "colors" },
       { "name": "A Regra do Tom, não da Linha", "body": "Superfícies se separam por um passo de tom, nunca por contorno ou sombra.", "section": "colors" },
@@ -60,7 +60,7 @@
       { "name": "A Regra das Duas Linhas", "body": "Todo título cabe em duas linhas em qualquer largura.", "section": "typography" },
       { "name": "A Regra do Plano em Repouso", "body": "Nada em repouso tem sombra; só o que está aberto por cima da página.", "section": "elevation" }
     ],
-    "dos": ["Do separar superfícies por tom (tile-white ↔ tile-step-down ↔ rampa de azuis).", "Do usar o laranja escuro só na ação e em no máximo um título por tela.", "Do manter títulos em até duas linhas e o corpo em 17 px.", "Do usar fotos de arquivo em preto e branco, com crédito no rodapé, e telas de sistema reais com dados coerentes.", "Do marcar estados com forma e cor juntos (ponto laranja + texto), nunca só com cor."],
-    "donts": ["Don't pôr rótulo pequeno em caixa alta acima de títulos.", "Don't usar gradientes, texto em gradiente, sombras em repouso ou contornos de 1 px fora de campos e telas de sistema.", "Don't numerar seções ou itens com 01/02/03.", "Don't usar o laranja da marca (#F26B4A) como fundo de texto branco.", "Don't apresentar foto de arquivo como se fosse cliente, equipe ou produto da SB."]
+    "dos": ["Do separar superfícies por tom (tile-white ↔ tile-step-down ↔ rampa de azuis).", "Do usar o laranja escuro só na ação e em no máximo um título por tela.", "Do manter títulos em até duas linhas e o corpo em 17 px.", "Do usar fotos de acervo livre em preto e branco, com crédito no rodapé, e telas de sistema reais com dados coerentes.", "Do marcar estados com forma e cor juntos (ponto laranja + texto), nunca só com cor."],
+    "donts": ["Don't pôr rótulo pequeno em caixa alta acima de títulos.", "Don't usar gradientes, texto em gradiente, sombras em repouso ou contornos de 1 px fora de campos e telas de sistema.", "Don't numerar seções ou itens com 01/02/03.", "Don't usar o laranja da marca (#F26B4A) como fundo de texto branco.", "Don't apresentar foto de acervo como se fosse cliente, equipe ou produto da SB."]
   }
 }
