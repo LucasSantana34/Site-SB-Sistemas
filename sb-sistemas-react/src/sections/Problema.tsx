@@ -4,7 +4,7 @@ import styles from './Problema.module.css';
 
 /** Mosaico: nenhum bloco vizinho guarda o mesmo tipo de coisa (título, número, foto, lista, frase). */
 export default function Problema() {
-  const f = fotos.expedicao;
+  const f = fotos.armazem;
   const [f1, f2, f3, f4] = problema.frases;
   return (
     <section id="problema" className={`board ${styles.mosaico}`} aria-labelledby="titulo-problema">

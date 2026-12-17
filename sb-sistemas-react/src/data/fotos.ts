@@ -8,7 +8,7 @@ import perfuradora from '../assets/fotos/perfuradora-hollerith.webp';
 import classificador from '../assets/fotos/classificador-de-cartoes.webp';
 import cartao from '../assets/fotos/cartao-perfurado-1895.webp';
 import escritorio from '../assets/fotos/escritorio-de-tabulacao.webp';
-import expedicao from '../assets/fotos/sala-de-expedicao-1918.webp';
+import armazem from '../assets/fotos/armazem-com-empilhadeira.webp';
 import embalagem from '../assets/fotos/expedicao-embalagem-1918.webp';
 import perfuradora640 from '../assets/fotos/perfuradora-hollerith-640.webp';
 import perfuradora1000 from '../assets/fotos/perfuradora-hollerith-1000.webp';
@@ -18,8 +18,7 @@ import cartao640 from '../assets/fotos/cartao-perfurado-1895-640.webp';
 import cartao1000 from '../assets/fotos/cartao-perfurado-1895-1000.webp';
 import escritorio640 from '../assets/fotos/escritorio-de-tabulacao-640.webp';
 import escritorio1000 from '../assets/fotos/escritorio-de-tabulacao-1000.webp';
-import expedicao640 from '../assets/fotos/sala-de-expedicao-1918-640.webp';
-import expedicao1000 from '../assets/fotos/sala-de-expedicao-1918-1000.webp';
+import armazem640 from '../assets/fotos/armazem-com-empilhadeira-640.webp';
 import embalagem640 from '../assets/fotos/expedicao-embalagem-1918-640.webp';
 
 export type Foto = { src: string; srcSet: string; width: number; height: number; alt: string; credito: string; fonte: string };
@@ -52,11 +51,11 @@ export const fotos = {
     credito: 'Tabulating Machine Co. · Harris & Ewing, Biblioteca do Congresso dos EUA, domínio público',
     fonte: 'https://commons.wikimedia.org/wiki/File:TABULATING_MACHINE_CO._LCCN2016861630.jpg',
   },
-  expedicao: {
-    src: expedicao, srcSet: set([[expedicao640, 640], [expedicao1000, 1000], [expedicao, 1363]]), width: 1363, height: 827,
-    alt: 'Sala de expedição de 1918 com caixas empilhadas e caixotes de madeira',
-    credito: 'Sala de expedição, 1918 · autor desconhecido, Arquivo Nacional dos EUA, domínio público',
-    fonte: 'https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Knitted_Goods_-_Shipping_Room_-_NARA_-_31489331.jpg',
+  armazem: {
+    src: armazem, srcSet: set([[armazem640, 640], [armazem, 1024]]), width: 1024, height: 683,
+    alt: 'Empilhadeira ergue um palete entre as estantes altas de um armazém moderno',
+    credito: 'Armazém com empilhadeira, 2021 · Departamento de Agricultura dos EUA, domínio público',
+    fonte: 'https://www.flickr.com/photos/usdagov/51722991674/',
   },
   embalagem: {
     src: embalagem, srcSet: set([[embalagem640, 640], [embalagem, 902]]), width: 902, height: 602,
