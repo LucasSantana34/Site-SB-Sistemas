@@ -27,7 +27,8 @@ address span{min-height:44px;display:flex;align-items:center}
 @media (max-width:37.5em){
   /* alvo de toque de 44px mesmo quando o crédito cabe em uma linha */
   .creditos a{display:flex;align-items:center;min-height:44px}
-  .rodape{padding:20px 16px}
+  /* altura real no celular; a estimativa global (900px) é menor que o rodapé */
+  .rodape{padding:20px 16px;contain-intrinsic-size:auto 1200px}
   .marca{height:22svh;min-height:120px;gap:3px}
   .marca span{font-size:9vw}
   .colunas nav,.contato{grid-column:1/-1}
