@@ -25,6 +25,8 @@ address span{min-height:44px;display:flex;align-items:center}
 .base :global(a.button):hover{color:var(--n1);text-decoration:none}
 
 @media (max-width:37.5em){
+  /* alvo de toque de 44px mesmo quando o crédito cabe em uma linha */
+  .creditos a{display:flex;align-items:center;min-height:44px}
   .rodape{padding:20px 16px}
   .marca{height:22svh;min-height:120px;gap:3px}
   .marca span{font-size:9vw}
